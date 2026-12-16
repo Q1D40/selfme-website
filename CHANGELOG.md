@@ -4,7 +4,16 @@
 
 This log tracks website changes. See [GitHub Releases](https://github.com/Q1D40/selfme/releases) for desktop versions and downloads.
 
-## 尚未上线 · Unreleased
+## 2026-12-16
+
+### 版本同步与使用手册 · Release sync and documentation
+
+- 从 SelfMe 0.1.1 起，官网下载区与桌面应用共用一份经过校验的正式版本记录，包含更新说明、四个安装包的下载地址和校验信息。
+- Starting with SelfMe 0.1.1, the download section and desktop app share a verified release record with release notes, download links, and checksums for all four installers.
+- 补充了 [macOS 重新授权](https://selfme.ai/docs/computer.html#permission)和[更新失败后的处理方法](https://selfme.ai/docs/updates.html#errors)。
+- Added instructions for [restoring macOS permissions](https://selfme.ai/en/docs/computer.html#permission) and [troubleshooting updates](https://selfme.ai/en/docs/updates.html#errors).
+
+### 官网发布 · Website launch
 
 - 新增可搜索的中英文桌面使用手册。从接入 AI 工具到核对文件差异、接续项目和排查中断，按操作查找说明。界面截图可放大，支持明暗主题。
 - Added a searchable desktop handbook in English and Chinese, covering setup, reviewing changes, resuming work and troubleshooting. Zoom in on controls in either theme and language.
