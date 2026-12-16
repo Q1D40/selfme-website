@@ -1,0 +1,86 @@
+name: Publish website
+
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: '17,47 * * * *'
+  workflow_dispatch:
+    inputs:
+      initialize:
+        description: Allow the first deployment when the live site has no release receipt
+        type: boolean
+        default: false
+
+permissions: {}
+
+env:
+  INITIALIZE: ${{ github.event_name == 'workflow_dispatch' && inputs.initialize }}
+
+concurrency:
+  group: selfme-pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    if: github.repository == 'Q1D40/selfme-website' && github.ref == 'refs/heads/main' && vars.SELFME_PAGES == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    outputs:
+      deploy: ${{ steps.plan.outputs.deploy }}
+      fingerprint: ${{ steps.plan.outputs.fingerprint }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '26'
+          package-manager-cache: false
+      - name: Check current branch, stable release and live site
+        id: plan
+        run: node scripts/pages-release.mjs plan
+      - name: Test, build and recheck the release before staging
+        if: steps.plan.outputs.deploy == 'true'
+        env:
+          EXPECTED_RELEASE: ${{ steps.plan.outputs.fingerprint }}
+        run: |
+          npm ci --ignore-scripts
+          npm test
+          npm run build
+          node scripts/pages-release.mjs stage
+          node scripts/check-site.mjs
+      - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
+        if: steps.plan.outputs.deploy == 'true'
+        with:
+          path: docs/.vitepress/dist
+          include-hidden-files: true
+
+  deploy:
+    needs: build
+    if: needs.build.outputs.deploy == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.pages.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /scripts/pages-release.mjs
+            /scripts/sync-release.mjs
+      - name: Refuse a superseded build after retries or environment approval
+        env:
+          EXPECTED_RELEASE: ${{ needs.build.outputs.fingerprint }}
+        run: node scripts/pages-release.mjs verify
+      - id: pages
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1

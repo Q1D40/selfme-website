@@ -1,0 +1,22 @@
+name: 官网改进 · Website proposal
+description: 改进内容、导航或无障碍体验 · Suggest a content, navigation or accessibility improvement.
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        此处内容公开。请移除个人信息和凭据。请移除网址中的令牌和私人参数。发现安全风险请使用[安全反馈](https://github.com/Q1D40/selfme-website/security/policy)。
+
+        This form is public. Remove credentials and personal data. Remove private query parameters from URLs. For sensitive issues, see [Security](https://github.com/Q1D40/selfme-website/security/policy).
+  - type: textarea
+    id: goal
+    attributes:
+      label: 想找到的信息 · What were you looking for?
+      description: 说明页面位置和遇到的困难。 Describe where you got stuck and why.
+    validations:
+      required: true
+  - type: textarea
+    id: outcome
+    attributes:
+      label: 理想结果 · Desired outcome
+      description: 你希望内容或操作如何变化？ How could the content or experience improve?

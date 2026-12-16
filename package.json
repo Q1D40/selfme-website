@@ -1,0 +1,17 @@
+{
+  "name": "selfme-website",
+  "private": true,
+  "scripts": {
+    "build": "vitepress build docs && node scripts/assemble-site.mjs && node scripts/check-guide.mjs && node scripts/check-site.mjs",
+    "preview": "python3 scripts/preview-guide.py",
+    "docs:dev": "vitepress dev docs",
+    "docs:build": "npm run build",
+    "docs:preview": "npm run preview --",
+    "release:sync": "node scripts/sync-release.mjs",
+    "test": "node --test tests/*.test.cjs"
+  },
+  "devDependencies": {
+    "vitepress": "2.0.0-alpha.21",
+    "vue": "3.5.47"
+  }
+}

@@ -1,0 +1,29 @@
+name: 报告官网问题 · Website bug
+description: 页面、演示或下载异常 · Report a problem with the site, demos or downloads.
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        此处内容公开。请移除个人信息和凭据。请移除网址中的令牌和私人参数。发现安全风险请使用[安全反馈](https://github.com/Q1D40/selfme-website/security/policy)。
+
+        This form is public. Remove credentials and personal data. Remove private query parameters from URLs. For sensitive issues, see [Security](https://github.com/Q1D40/selfme-website/security/policy).
+  - type: textarea
+    id: behavior
+    attributes:
+      label: 预期与实际表现 · Expected and actual behavior
+      description: 你希望完成什么，实际发生了什么？ What were you trying to do and what happened?
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: 如何复现 · Steps to reproduce
+      description: 从哪个页面、哪个位置开始？ Include the page and the section where you started.
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: 设备和浏览器 · Device and browser
+      description: 如果是布局问题，可以补充大致窗口宽度。 For layout issues, include the approximate window width if known.

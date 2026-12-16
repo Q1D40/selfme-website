@@ -1,0 +1,1215 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="theme-color" content="#0b0c0e" />
+    <title>SelfMe — Open-source Desktop App for AI Agents</title>
+    <meta
+      name="description"
+      content="Work with Codex, Claude Code and other agents on macOS and Windows. SelfMe carries decisions across chats and shows what changed, what passed and what needs your input."
+    />
+    <link rel="canonical" href="https://selfme.ai/en/" />
+    <link rel="alternate" hreflang="zh-Hans" href="https://selfme.ai/" />
+    <link rel="alternate" hreflang="en" href="https://selfme.ai/en/" />
+    <link rel="alternate" hreflang="x-default" href="https://selfme.ai/" />
+    <link rel="license" type="text/plain" href="../LICENSE" />
+    <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="../assets/favicon.ico" sizes="any" />
+    <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png" />
+    <link rel="mask-icon" href="../assets/safari-pinned-tab.svg" color="#008c77" />
+    <link rel="stylesheet" href="../styles/main.css" />
+    <link rel="stylesheet" href="../styles/player.css" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="SelfMe" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:locale:alternate" content="zh_CN" />
+    <meta property="og:url" content="https://selfme.ai/en/" />
+    <meta property="og:title" content="SelfMe — Open-source Desktop App for AI Agents" />
+    <meta
+      property="og:description"
+      content="Work with Codex, Claude Code and other agents on macOS and Windows. SelfMe carries decisions across chats and shows what changed, what passed and what needs your input."
+    />
+    <meta property="og:image" content="https://selfme.ai/assets/landing/share-en.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="SelfMe showing a retail app’s project outline and the code for cross-store returns" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="SelfMe — Open-source Desktop App for AI Agents" />
+    <meta
+      name="twitter:description"
+      content="Work with Codex, Claude Code and other agents on macOS and Windows. SelfMe carries decisions across chats and shows what changed, what passed and what needs your input."
+    />
+    <meta name="twitter:image" content="https://selfme.ai/assets/landing/share-en.png" />
+    <meta name="twitter:image:alt" content="SelfMe showing a retail app’s project outline and the code for cross-store returns" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "SoftwareApplication",
+        "name": "SelfMe",
+        "url": "https://selfme.ai/en/",
+        "applicationCategory": "ProductivityApplication",
+        "operatingSystem": ["macOS", "Windows"],
+        "description": "Work with Codex, Claude Code and other agents on macOS and Windows. SelfMe carries decisions across chats and shows what changed, what passed and what needs your input.",
+        "inLanguage": "en",
+        "screenshot": "https://selfme.ai/assets/landing/workspace-en.webp",
+        "license": "https://github.com/Q1D40/selfme/blob/main/LICENSE",
+        "sameAs": "https://github.com/Q1D40/selfme"
+      }
+    </script>
+    <script defer src="../scripts/release-model.js"></script>
+    <script defer src="../scripts/release.js"></script>
+    <script defer src="../scripts/main.js"></script>
+    <script defer src="../scripts/player.js"></script>
+    <script defer src="../scripts/downloads.js"></script>
+  </head>
+  <body id="top">
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="topbar">
+      <div class="wrap bar">
+        <a href="#top" class="brand">
+          <img width="117" height="39" alt="SelfMe" src="../assets/selfme-logo-wordmark-dark.svg" />
+        </a>
+
+        <nav id="navigation" aria-label="Main navigation">
+          <a href="docs/">Docs</a>
+          <a class="repo" href="https://github.com/Q1D40/selfme" aria-label="GitHub">
+            <svg class="icon" aria-hidden="true" width="19" height="19"><use href="../assets/icons.svg#github"></use></svg>
+            <span>GitHub</span>
+            <svg class="icon" aria-hidden="true" width="13" height="13"><use href="../assets/icons.svg#up-right"></use></svg>
+          </a>
+          <details class="language">
+            <summary aria-label="Choose language, currently English">
+              <svg class="icon" aria-hidden="true" width="18" height="18"><use href="../assets/icons.svg#globe"></use></svg>
+              <span>English</span>
+              <svg class="icon" aria-hidden="true" width="14" height="14">
+                <use href="../assets/icons.svg#chevron"></use>
+              </svg>
+            </summary>
+            <div>
+              <a href="../" hreflang="zh-Hans" lang="zh-Hans">简体中文</a>
+              <a href="./" hreflang="en" lang="en" aria-current="page">
+                English
+                <svg class="icon" aria-hidden="true" width="16" height="16">
+                  <use href="../assets/icons.svg#check"></use>
+                </svg>
+              </a>
+            </div>
+          </details>
+        </nav>
+        <div class="acquire compact" hidden></div>
+      </div>
+    </header>
+    <main id="main">
+      <section class="opening wrap" aria-labelledby="headline">
+        <div class="intro" id="download">
+          <h1 id="headline">
+            Work with AI.
+            <br />
+            <span>Understand what you build.</span>
+          </h1>
+          <div class="lead">
+            <p>
+              SelfMe is an open-source desktop app for macOS and Windows. Work with Codex, Claude&nbsp;Code and other agents.
+              Come back to see what’s done and what needs your input.
+            </p>
+            <div class="primary-actions">
+              <div class="acquire">
+                <a class="button primary" href="docs/">
+                  Quick start
+                  <svg class="icon" aria-hidden="true" width="17" height="17">
+                    <use href="../assets/icons.svg#right"></use>
+                  </svg>
+                </a>
+              </div>
+              <a
+                class="watch"
+                href="../assets/landing/tour-en.mp4"
+                aria-label="Watch demo, building cross-store returns for a retail app with SelfMe, 48 seconds, English narration"
+              >
+                <svg class="icon" aria-hidden="true" width="22" height="22"><use href="../assets/icons.svg#play"></use></svg>
+                Watch demo
+                <span>0:48</span>
+              </a>
+            </div>
+            <span class="edition"><a href="https://github.com/Q1D40/selfme/releases">All releases</a></span>
+          </div>
+        </div>
+        <figure id="demo">
+          <a
+            class="capture workspace"
+            href="../assets/landing/workspace-en.webp"
+            aria-label="Enlarge · Retail app outline and checkout code"
+          >
+            <picture>
+              <source media="(max-width: 700px)" srcset="../assets/landing/view-en.webp" width="742" height="822" />
+              <img
+                width="2560"
+                height="1484"
+                src="../assets/landing/workspace-en.webp"
+                alt="Building retail software in SelfMe. The project outline shows which stores accept returns and what was verified, alongside the checkout code."
+                fetchpriority="high"
+              />
+            </picture>
+            <span class="expand">
+              <svg aria-hidden="true" class="icon" width="16" height="16"><use href="../assets/icons.svg#expand"></use></svg>
+            </span>
+          </a>
+        </figure>
+      </section>
+      <section id="tools" class="tools wrap" aria-labelledby="tools-title">
+        <h2 id="tools-title">Keep the AI tools you already use.</h2>
+        <ul>
+          <li>
+            <img width="32" height="32" alt="" src="../assets/landing/tools/codex.webp" />
+            Codex
+          </li>
+          <li>
+            <img width="32" height="32" alt="" src="../assets/landing/tools/claude-code.webp" />
+            Claude Code
+          </li>
+          <li>
+            <img width="32" height="32" alt="" src="../assets/landing/tools/antigravity.webp" />
+            Antigravity CLI
+          </li>
+          <li>
+            <img width="32" height="32" alt="" src="../assets/landing/tools/grok-build.webp" />
+            Grok Build
+          </li>
+          <li>
+            <img width="32" height="32" alt="" src="../assets/landing/tools/kimi-code.webp" />
+            Kimi Code
+          </li>
+          <li>
+            <img width="32" height="32" alt="" src="../assets/landing/tools/qwen-code.webp" />
+            Qwen Code
+          </li>
+          <li>
+            <img width="32" height="32" alt="" src="../assets/landing/tools/minimax-code.webp" />
+            MiniMax Code
+          </li>
+          <li>
+            <img width="32" height="32" alt="" src="../assets/landing/tools/deepseek-harness.svg" />
+            DeepSeek Harness
+          </li>
+        </ul>
+        <p>
+          Start with one tool and keep your local settings. Models and pricing depend on your provider.
+          <a class="more" href="docs/tools.html">
+            Setup guide
+            <svg class="icon" aria-hidden="true" width="16" height="16"><use href="../assets/icons.svg#right"></use></svg>
+          </a>
+        </p>
+      </section>
+      <section class="chapter wrap" id="features" aria-labelledby="context-heading">
+        <div class="copy">
+          <h2 id="context-heading">
+            Many chats.
+            <br />
+            One project.
+          </h2>
+          <div class="choices">
+            <article class="choice" data-detail="outline">
+              <h3>
+                <button disabled aria-expanded="true" aria-controls="read-outline">
+                  <svg class="icon" aria-hidden="true" width="19" height="19">
+                    <use href="../assets/icons.svg#outline"></use>
+                  </svg>
+                  See where things stand
+                  <svg class="icon" aria-hidden="true" width="16" height="16">
+                    <use href="../assets/icons.svg#plus"></use>
+                  </svg>
+                </button>
+              </h3>
+              <div id="read-outline" class="explanation">
+                <p>
+                  Adding cross-store returns to a retail app affects checkout, stock and accounting. The project outline shows
+                  that split refunds and points reversals passed. Daily settlement is still unchecked.
+                </p>
+                <a class="more" href="docs/outline.html">
+                  Explore the project outline
+                  <svg class="icon" aria-hidden="true" width="16" height="16">
+                    <use href="../assets/icons.svg#right"></use>
+                  </svg>
+                </a>
+                <div class="stage">
+                  <a
+                    class="capture outline"
+                    href="../assets/landing/outline-en.webp"
+                    aria-label="Enlarge · Verified features and open checks in the retail app"
+                  >
+                    <picture>
+                      <source
+                        media="(max-width: 540px)"
+                        srcset="../assets/landing/narrow-outline-en.webp"
+                        width="848"
+                        height="530"
+                      />
+                      <img
+                        width="1522"
+                        height="1080"
+                        src="../assets/landing/outline-en.webp"
+                        alt="Five features passed, including cross-store returns, refunds to both cards and loyalty point reversals. Store closeout is still unchecked."
+                      />
+                    </picture>
+                    <span class="expand">
+                      <svg class="icon" aria-hidden="true" width="16" height="16">
+                        <use href="../assets/icons.svg#expand"></use>
+                      </svg>
+                    </span>
+                  </a>
+                </div>
+              </div>
+            </article>
+            <article class="choice" data-detail="context">
+              <h3>
+                <button disabled aria-expanded="true" aria-controls="read-context">
+                  <svg aria-hidden="true" class="icon" width="19" height="19">
+                    <use href="../assets/icons.svg#branch"></use>
+                  </svg>
+                  Carry decisions forward
+                  <svg aria-hidden="true" class="icon" width="16" height="16">
+                    <use href="../assets/icons.svg#plus"></use>
+                  </svg>
+                </button>
+              </h3>
+              <div id="read-context" class="explanation">
+                <p>
+                  You settled refunds in one chat and inventory in another. SelfMe brings both decisions into the new conversation
+                  about returns. The original messages are a click away.
+                </p>
+                <a class="more" href="docs/context.html">
+                  Project context
+                  <svg class="icon" aria-hidden="true" width="16" height="16">
+                    <use href="../assets/icons.svg#right"></use>
+                  </svg>
+                </a>
+                <div class="stage">
+                  <a
+                    class="capture context"
+                    href="../assets/landing/context-en.webp"
+                    aria-label="Enlarge · Two decisions carried into a new conversation"
+                  >
+                    <picture>
+                      <source
+                        media="(max-width: 540px)"
+                        srcset="../assets/landing/narrow-context-en.webp"
+                        width="668"
+                        height="782"
+                      />
+                      <img
+                        width="1314"
+                        height="668"
+                        src="../assets/landing/context-en.webp"
+                        alt="The reply draws on two earlier decisions. Refund each original payment method and inspect the item at the receiving store before resale. The original wording is expanded."
+                      />
+                    </picture>
+                    <span class="expand">
+                      <svg aria-hidden="true" class="icon" width="16" height="16">
+                        <use href="../assets/icons.svg#expand"></use>
+                      </svg>
+                    </span>
+                  </a>
+                </div>
+              </div>
+            </article>
+            <article class="choice" data-detail="decisions">
+              <h3>
+                <button disabled aria-expanded="true" aria-controls="read-decisions">
+                  <svg aria-hidden="true" class="icon" width="19" height="19">
+                    <use href="../assets/icons.svg#topics"></use>
+                  </svg>
+                  Save a question for later
+                  <svg aria-hidden="true" class="icon" width="16" height="16">
+                    <use href="../assets/icons.svg#plus"></use>
+                  </svg>
+                </button>
+              </h3>
+              <div id="read-decisions" class="explanation">
+                <p>
+                  How should franchises settle returns? Ask SelfMe to save the question and keep working. When you come back,
+                  open questions sit alongside a history of decisions and what’s been implemented.
+                </p>
+                <a class="more" href="docs/discussions.html">
+                  Track open questions
+                  <svg class="icon" aria-hidden="true" width="16" height="16">
+                    <use href="../assets/icons.svg#right"></use>
+                  </svg>
+                </a>
+                <div class="stage">
+                  <a
+                    class="capture decisions"
+                    href="../assets/landing/decisions-en.webp"
+                    aria-label="Enlarge · Open questions and past decisions"
+                  >
+                    <picture>
+                      <source
+                        media="(max-width: 540px)"
+                        srcset="../assets/landing/narrow-decisions-en.webp"
+                        width="792"
+                        height="1016"
+                      />
+                      <img
+                        width="1080"
+                        height="824"
+                        src="../assets/landing/decisions-en.webp"
+                        alt="Franchise payouts are still open. The rules for when to refund and which store inspects the item are both marked as implemented."
+                      />
+                    </picture>
+                    <span class="expand">
+                      <svg aria-hidden="true" class="icon" width="16" height="16">
+                        <use href="../assets/icons.svg#expand"></use>
+                      </svg>
+                    </span>
+                  </a>
+                </div>
+              </div>
+            </article>
+            <article class="choice" data-detail="collaboration">
+              <h3>
+                <button disabled aria-expanded="true" aria-controls="read-collaboration">
+                  <svg aria-hidden="true" class="icon" width="19" height="19">
+                    <use href="../assets/icons.svg#people"></use>
+                  </svg>
+                  Get a second opinion
+                  <svg aria-hidden="true" class="icon" width="16" height="16">
+                    <use href="../assets/icons.svg#plus"></use>
+                  </svg>
+                </button>
+              </h3>
+              <div id="read-collaboration" class="explanation">
+                <p>
+                  Ask one expert to build the feature and another to try it independently. The second expert calls support
+                  before visiting the store and spots a problem. One jacket, two refunds.
+                </p>
+                <a class="more" href="docs/collaboration.html">
+                  Work with experts
+                  <svg class="icon" aria-hidden="true" width="16" height="16">
+                    <use href="../assets/icons.svg#right"></use>
+                  </svg>
+                </a>
+                <div class="stage">
+                  <a
+                    class="capture collaboration"
+                    href="../assets/landing/collaboration-en.webp"
+                    aria-label="Enlarge · Get a second opinion"
+                  >
+                    <picture>
+                      <source
+                        media="(max-width: 540px)"
+                        srcset="../assets/landing/narrow-collaboration-en.webp"
+                        width="664"
+                        height="570"
+                      />
+                      <img
+                        width="1292"
+                        height="492"
+                        src="../assets/landing/collaboration-en.webp"
+                        alt="One expert uses Codex to share a return between support and checkout. Another uses Claude Code to confirm a second scan issues no further refund. All 24 tests pass."
+                      />
+                    </picture>
+                    <span class="expand">
+                      <svg aria-hidden="true" class="icon" width="16" height="16">
+                        <use href="../assets/icons.svg#expand"></use>
+                      </svg>
+                    </span>
+                  </a>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+      <section class="review wrap" id="review" aria-labelledby="review-heading">
+        <div class="review-copy">
+          <h2 id="review-heading">
+            Code changed.
+            <br />
+            Problem solved?
+          </h2>
+          <p>
+            Select
+            <strong class="feature-name">
+              <svg class="icon" aria-hidden="true" width="19" height="19">
+                <use href="../assets/icons.svg#sparkles"></use>
+              </svg>
+              Review deliverable
+            </strong>
+            to try the workflow. A duplicate refund needs fixing. Showing the split on the receipt is a separate suggestion.
+            You choose what to tackle. SelfMe makes the change and runs the check again.
+          </p>
+          <a class="more" href="docs/improve.html">
+            How to check a fix
+            <svg class="icon" aria-hidden="true" width="16" height="16"><use href="../assets/icons.svg#right"></use></svg>
+          </a>
+          <div class="follow-up">
+            <p>
+              Turn on
+              <strong class="feature-name">
+                <svg class="icon" aria-hidden="true" width="19" height="19">
+                  <use href="../assets/icons.svg#refresh"></use>
+                </svg>
+                Continuous improvement
+              </strong>
+              to have SelfMe check whether later changes bring old issues back.
+            </p>
+            <a class="more" href="docs/continuous.html">
+              How follow-up checks work
+              <svg class="icon" aria-hidden="true" width="16" height="16"><use href="../assets/icons.svg#right"></use></svg>
+            </a>
+          </div>
+        </div>
+        <div class="comparison">
+          <div class="compare-tools" hidden role="group" aria-label="Compare review records">
+            <button aria-controls="inspection">Findings</button>
+            <button aria-controls="verification">After the fix</button>
+          </div>
+          <figure id="inspection">
+            <a
+              class="capture inspect"
+              href="../assets/landing/inspect-en.webp"
+              aria-label="Enlarge · Duplicate refund and a separate receipt suggestion"
+            >
+              <picture>
+                <source
+                  media="(max-width: 540px)"
+                  srcset="../assets/landing/narrow-inspect-en.webp"
+                  width="664"
+                  height="744"
+                />
+                <img
+                  width="1320"
+                  height="656"
+                  src="../assets/landing/inspect-en.webp"
+                  alt="A customer paid ¥680, but support and the register refunded ¥1,360 in total. Only the duplicate refund is selected for a fix."
+                />
+              </picture>
+              <span class="expand">
+                <svg aria-hidden="true" class="icon" width="16" height="16">
+                  <use href="../assets/icons.svg#expand"></use>
+                </svg>
+              </span>
+            </a>
+          </figure>
+          <figure id="verification">
+            <a
+              class="capture verified"
+              href="../assets/landing/verified-en.webp"
+              aria-label="Enlarge · What happened on a second scan at checkout"
+            >
+              <picture>
+                <source
+                  media="(max-width: 540px)"
+                  srcset="../assets/landing/narrow-verified-en.webp"
+                  width="664"
+                  height="550"
+                />
+                <img
+                  width="1320"
+                  height="478"
+                  src="../assets/landing/verified-en.webp"
+                  alt="Return R-1042 credited ¥200 to the gift card and ¥480 to the bank card. Another scan left the total at ¥680. The record links to the test file."
+                />
+              </picture>
+              <span class="expand">
+                <svg aria-hidden="true" class="icon" width="16" height="16">
+                  <use href="../assets/icons.svg#expand"></use>
+                </svg>
+              </span>
+            </a>
+          </figure>
+        </div>
+      </section>
+      <section class="methods wrap" id="methods" aria-labelledby="methods-title">
+        <div>
+          <h2 id="methods-title">
+            Build checks into
+            <br />
+            your workflow.
+          </h2>
+          <p>
+            <strong class="feature-name">
+              <svg class="icon" aria-hidden="true" width="19" height="19">
+                <use href="../assets/icons.svg#workbench"></use>
+              </svg>
+              Workbenches
+            </strong>
+            bring a workflow, skills and experts into your chat. Open any step to see what it delivers and how to check it.
+          </p>
+          <p>Start at the step you need, or duplicate the workbench and make it your own.</p>
+          <a class="more" href="docs/catalog.html">
+            Explore all 16 built-in workbenches
+            <svg aria-hidden="true" class="icon" width="16" height="16"><use href="../assets/icons.svg#right"></use></svg>
+          </a>
+        </div>
+        <div class="flows">
+          <div class="flow-tools" role="group" aria-label="Choose a workbench" hidden>
+            <button aria-controls="flow-agent">AI agent development</button>
+            <button aria-controls="flow-research">Competitive research</button>
+            <button aria-controls="flow-deck">Presentation design</button>
+          </div>
+          <article class="flow" id="flow-agent">
+            <h3>AI agent development</h3>
+            <ol>
+              <li>
+                <details name="stage-agent" open>
+                  <summary>
+                    <span>01</span>
+                    Define the job and its limits
+                    <svg aria-hidden="true" class="icon" width="16" height="16">
+                      <use href="../assets/icons.svg#plus"></use>
+                    </svg>
+                  </summary>
+                  <div class="criteria">
+                    <p>
+                      <strong>Output</strong>
+                      Specify the task, runtime, model, tools and actions that need approval.
+                    </p>
+                    <p>
+                      <strong>Check</strong>
+                      Give one request the agent should complete and one where it should stop.
+                    </p>
+                  </div>
+                </details>
+              </li>
+              <li>
+                <details name="stage-agent">
+                  <summary>
+                    <span>02</span>
+                    Turn expectations into test cases
+                    <svg aria-hidden="true" class="icon" width="16" height="16">
+                      <use href="../assets/icons.svg#plus"></use>
+                    </svg>
+                  </summary>
+                  <div class="criteria">
+                    <p>
+                      <strong>Output</strong>
+                      List the inputs, expected outcomes and actions the agent must take or avoid.
+                    </p>
+                    <p>
+                      <strong>Check</strong>
+                      Cover edge cases, missing data and tool failures. Hold back one unseen request.
+                    </p>
+                  </div>
+                </details>
+              </li>
+              <li>
+                <details name="stage-agent">
+                  <summary>
+                    <span>03</span>
+                    Build a standalone agent
+                    <svg aria-hidden="true" class="icon" width="16" height="16">
+                      <use href="../assets/icons.svg#plus"></use>
+                    </svg>
+                  </summary>
+                  <div class="criteria">
+                    <p>
+                      <strong>Output</strong>
+                      Deliver working code with a model connection, tool calls and startup instructions.
+                    </p>
+                    <p>
+                      <strong>Check</strong>
+                      Start it outside the development chat. Verify that tool results inform its next action.
+                    </p>
+                  </div>
+                </details>
+              </li>
+              <li>
+                <details name="stage-agent">
+                  <summary>
+                    <span>04</span>
+                    Verify actions and outcomes
+                    <svg aria-hidden="true" class="icon" width="16" height="16">
+                      <use href="../assets/icons.svg#plus"></use>
+                    </svg>
+                  </summary>
+                  <div class="criteria">
+                    <p>
+                      <strong>Output</strong>
+                      Capture conversations, tool calls and changes to the test environment.
+                    </p>
+                    <p>
+                      <strong>Check</strong>
+                      Compare each reply with the actual outcome. List untested cases separately.
+                    </p>
+                  </div>
+                </details>
+              </li>
+              <li>
+                <details name="stage-agent">
+                  <summary>
+                    <span>05</span>
+                    Fix failures and repeat the tests
+                    <svg aria-hidden="true" class="icon" width="16" height="16">
+                      <use href="../assets/icons.svg#plus"></use>
+                    </svg>
+                  </summary>
+                  <div class="criteria">
+                    <p>
+                      <strong>Output</strong>
+                      Keep comparable records from before and after the fix.
+                    </p>
+                    <p>
+                      <strong>Check</strong>
+                      Rerun all agreed cases under the same conditions and check for regressions.
+                    </p>
+                  </div>
+                </details>
+              </li>
+              <li>
+                <details name="stage-agent">
+                  <summary>
+                    <span>06</span>
+                    Hand over a working agent
+                    <svg aria-hidden="true" class="icon" width="16" height="16">
+                      <use href="../assets/icons.svg#plus"></use>
+                    </svg>
+                  </summary>
+                  <div class="criteria">
+                    <p>
+                      <strong>Output</strong>
+                      Provide source files, setup and retest instructions, permissions and known limits.
+                    </p>
+                    <p>
+                      <strong>Check</strong>
+                      Someone else can start the agent and verify the outcome of a new task.
+                    </p>
+                  </div>
+                </details>
+              </li>
+            </ol>
+            <dl>
+              <div>
+                <dt>
+                  <svg aria-hidden="true" class="icon" width="16" height="16">
+                    <use href="../assets/icons.svg#layers"></use>
+                  </svg>
+                  Included skills
+                </dt>
+                <dd>Agent runtime design and implementation · Agent behavior evaluation · Test design and execution</dd>
+              </div>
+              <div>
+                <dt>
+                  <svg aria-hidden="true" class="icon" width="16" height="16">
+                    <use href="../assets/icons.svg#people"></use>
+                  </svg>
+                  Included experts
+                </dt>
+                <dd>Architecture expert · Implementation expert · Verification expert</dd>
+              </div>
+            </dl>
+          </article>
+          <article class="flow" id="flow-research">
+            <h3>Competitive research</h3>
+            <ol>
+              <li>
+                <details name="stage-research" open>
+                  <summary>
+                    <span>01</span>
+                    Define the audience and the decision
+                    <svg aria-hidden="true" class="icon" width="16" height="16">
+                      <use href="../assets/icons.svg#plus"></use>
+                    </svg>
+                  </summary>
+                  <div class="criteria">
+                    <p>
+                      <strong>Output</strong>
+                      Name the people, the shared task and the decision the research will inform.
+                    </p>
+                    <p>
+                      <strong>Check</strong>
+                      Identify the roles, markets and constraints that could change the answer.
+                    </p>
+                  </div>
+                </details>
+              </li>
+              <li>
+                <details name="stage-research">
+                  <summary>
+                    <span>02</span>
+                    Identify competitors and alternatives
+                    <svg aria-hidden="true" class="icon" width="16" height="16">
+                      <use href="../assets/icons.svg#plus"></use>
+                    </svg>
+                  </summary>
+                  <div class="criteria">
+                    <p>
+                      <strong>Output</strong>
+                      Document how people solve the problem today and cite each important difference.
+                    </p>
+                    <p>
+                      <strong>Check</strong>
+                      Separate vendor claims, observations and inferences. Flag gaps that affect the decision.
+                    </p>
+                  </div>
+                </details>
+              </li>
+              <li>
+                <details name="stage-research">
+                  <summary>
+                    <span>03</span>
+                    Compare options and recommend a direction
+                    <svg aria-hidden="true" class="icon" width="16" height="16">
+                      <use href="../assets/icons.svg#plus"></use>
+                    </svg>
+                  </summary>
+                  <div class="criteria">
+                    <p>
+                      <strong>Output</strong>
+                      Use the same questions for every option and identify where a new product could help.
+                    </p>
+                    <p>
+                      <strong>Check</strong>
+                      Trace recommendations to evidence. Flag assumptions about demand or willingness to pay.
+                    </p>
+                  </div>
+                </details>
+              </li>
+              <li>
+                <details name="stage-research">
+                  <summary>
+                    <span>04</span>
+                    Revisit conclusions when conditions change
+                    <svg aria-hidden="true" class="icon" width="16" height="16">
+                      <use href="../assets/icons.svg#plus"></use>
+                    </svg>
+                  </summary>
+                  <div class="criteria">
+                    <p>
+                      <strong>Output</strong>
+                      Update the comparison and advice for new entrants, prices or requirements.
+                    </p>
+                    <p>
+                      <strong>Check</strong>
+                      Recalculate affected costs and keep valid findings, sources and dates intact.
+                    </p>
+                  </div>
+                </details>
+              </li>
+            </ol>
+            <dl>
+              <div>
+                <dt>
+                  <svg aria-hidden="true" class="icon" width="16" height="16">
+                    <use href="../assets/icons.svg#layers"></use>
+                  </svg>
+                  Included skills
+                </dt>
+                <dd>Source research · Compare approaches</dd>
+              </div>
+              <div>
+                <dt>
+                  <svg aria-hidden="true" class="icon" width="16" height="16">
+                    <use href="../assets/icons.svg#people"></use>
+                  </svg>
+                  Included experts
+                </dt>
+                <dd>Research expert · Options expert</dd>
+              </div>
+            </dl>
+          </article>
+          <article class="flow" id="flow-deck">
+            <h3>Presentation design</h3>
+            <ol>
+              <li>
+                <details name="stage-deck" open>
+                  <summary>
+                    <span>01</span>
+                    Define the audience and purpose
+                    <svg aria-hidden="true" class="icon" width="16" height="16">
+                      <use href="../assets/icons.svg#plus"></use>
+                    </svg>
+                  </summary>
+                  <div class="criteria">
+                    <p>
+                      <strong>Output</strong>
+                      Set the time limit and the decision the presentation should support.
+                    </p>
+                    <p>
+                      <strong>Check</strong>
+                      Clarify what the audience needs to decide and which facts still need confirmation.
+                    </p>
+                  </div>
+                </details>
+              </li>
+              <li>
+                <details name="stage-deck">
+                  <summary>
+                    <span>02</span>
+                    Plan the argument slide by slide
+                    <svg aria-hidden="true" class="icon" width="16" height="16">
+                      <use href="../assets/icons.svg#plus"></use>
+                    </svg>
+                  </summary>
+                  <div class="criteria">
+                    <p>
+                      <strong>Output</strong>
+                      Map each point to its charts, sources and speaking time.
+                    </p>
+                    <p>
+                      <strong>Check</strong>
+                      Trace figures to the original data and recalculate budgets, ratios and trends.
+                    </p>
+                  </div>
+                </details>
+              </li>
+              <li>
+                <details name="stage-deck">
+                  <summary>
+                    <span>03</span>
+                    Build an editable deck
+                    <svg aria-hidden="true" class="icon" width="16" height="16">
+                      <use href="../assets/icons.svg#plus"></use>
+                    </svg>
+                  </summary>
+                  <div class="criteria">
+                    <p>
+                      <strong>Output</strong>
+                      Deliver a PPTX file with chart data and speaker notes.
+                    </p>
+                    <p>
+                      <strong>Check</strong>
+                      Text and charts are independently editable. Notes include cues and sources.
+                    </p>
+                  </div>
+                </details>
+              </li>
+              <li>
+                <details name="stage-deck">
+                  <summary>
+                    <span>04</span>
+                    Check every slide and hand it over
+                    <svg aria-hidden="true" class="icon" width="16" height="16">
+                      <use href="../assets/icons.svg#plus"></use>
+                    </svg>
+                  </summary>
+                  <div class="criteria">
+                    <p>
+                      <strong>Output</strong>
+                      Provide the deck, a preview, notes and a count of the slides checked.
+                    </p>
+                    <p>
+                      <strong>Check</strong>
+                      Inspect layout and charts. Change text and data in a copy and reopen it to check the edits.
+                    </p>
+                  </div>
+                </details>
+              </li>
+            </ol>
+            <dl>
+              <div>
+                <dt>
+                  <svg aria-hidden="true" class="icon" width="16" height="16">
+                    <use href="../assets/icons.svg#layers"></use>
+                  </svg>
+                  Included skills
+                </dt>
+                <dd>Presentations · Data reconciliation</dd>
+              </div>
+              <div>
+                <dt>
+                  <svg aria-hidden="true" class="icon" width="16" height="16">
+                    <use href="../assets/icons.svg#people"></use>
+                  </svg>
+                  Included experts
+                </dt>
+                <dd>Documentation expert · Visual designer</dd>
+              </div>
+            </dl>
+          </article>
+        </div>
+      </section>
+      <section class="extensions wrap" aria-labelledby="connect-heading" id="extensions">
+        <h2 id="connect-heading">Bring your tools into the chat.</h2>
+        <div>
+          <a href="docs/skills.html">
+            <svg aria-hidden="true" class="icon" width="32" height="32"><use href="../assets/icons.svg#layers"></use></svg>
+            <h3>
+              Skills
+              <svg aria-hidden="true" class="icon" width="15" height="15">
+                <use href="../assets/icons.svg#up-right"></use>
+              </svg>
+            </h3>
+            <p>Save instructions with the scripts and references that make them useful.</p>
+          </a>
+          <a href="docs/plugins.html">
+            <svg aria-hidden="true" class="icon" width="32" height="32"><use href="../assets/icons.svg#puzzle"></use></svg>
+            <h3>
+              Plugins
+              <svg aria-hidden="true" class="icon" width="15" height="15">
+                <use href="../assets/icons.svg#up-right"></use>
+              </svg>
+            </h3>
+            <p>Bundle skills and tools for an agent to use as the task requires.</p>
+          </a>
+          <a href="docs/connectors.html">
+            <svg aria-hidden="true" class="icon" width="32" height="32"><use href="../assets/icons.svg#link"></use></svg>
+            <h3>
+              Connectors
+              <svg aria-hidden="true" class="icon" width="15" height="15">
+                <use href="../assets/icons.svg#up-right"></use>
+              </svg>
+            </h3>
+            <p>Bring in material from GitHub, Tencent Docs or your own MCP service.</p>
+          </a>
+          <a href="docs/experts.html">
+            <svg aria-hidden="true" class="icon" width="32" height="32"><use href="../assets/icons.svg#people"></use></svg>
+            <h3>
+              Experts
+              <svg aria-hidden="true" class="icon" width="15" height="15">
+                <use href="../assets/icons.svg#up-right"></use>
+              </svg>
+            </h3>
+            <p>Give each expert instructions and an AI tool, then mention them in a chat.</p>
+          </a>
+          <a href="docs/browser.html">
+            <svg aria-hidden="true" class="icon" width="32" height="32"><use href="../assets/icons.svg#globe"></use></svg>
+            <h3>
+              Browser
+              <svg aria-hidden="true" class="icon" width="15" height="15">
+                <use href="../assets/icons.svg#up-right"></use>
+              </svg>
+            </h3>
+            <p>Open a page to check current information or try a user flow.</p>
+          </a>
+          <a href="docs/computer.html">
+            <svg aria-hidden="true" class="icon" width="32" height="32"><use href="../assets/icons.svg#computer"></use></svg>
+            <h3>
+              Computer use
+              <svg aria-hidden="true" class="icon" width="15" height="15">
+                <use href="../assets/icons.svg#up-right"></use>
+              </svg>
+            </h3>
+            <p>With permission, click, type and verify results in a specific app window.</p>
+          </a>
+        </div>
+        <p>
+          Project history stays on your computer. AI tools and connectors may send relevant content to their services.
+          <a class="more" href="docs/privacy.html">
+            Data and permissions
+            <svg class="icon" aria-hidden="true" width="16" height="16"><use href="../assets/icons.svg#right"></use></svg>
+          </a>
+        </p>
+      </section>
+
+      <section class="open-source wrap" id="open-source" aria-labelledby="open-heading">
+        <div class="copy">
+          <h2 id="open-heading">
+            Open source.
+            <br />
+            Yours to shape.
+          </h2>
+          <p>
+            The desktop app and this website are MIT licensed. Report an issue, fix a line in the docs or explore how SelfMe
+            coordinates tools and keeps track of project context.
+          </p>
+          <div>
+            <a class="more" href="https://github.com/Q1D40/selfme">
+              GitHub
+              <svg class="icon" aria-hidden="true" width="16" height="16">
+                <use href="../assets/icons.svg#up-right"></use>
+              </svg>
+            </a>
+            <a class="more source" href="https://github.com/Q1D40/selfme/blob/main/README.md#development">
+              Build from source
+              <svg class="icon" aria-hidden="true" width="16" height="16">
+                <use href="../assets/icons.svg#up-right"></use>
+              </svg>
+            </a>
+            <a class="more" href="https://github.com/Q1D40/selfme/blob/main/CONTRIBUTING.md#english">
+              Contribute
+              <svg class="icon" aria-hidden="true" width="16" height="16">
+                <use href="../assets/icons.svg#up-right"></use>
+              </svg>
+            </a>
+          </div>
+        </div>
+        <div class="tree">
+          <div>
+            <svg class="icon" aria-hidden="true" width="22" height="22"><use href="../assets/icons.svg#github"></use></svg>
+            SelfMe
+            <a href="https://github.com/Q1D40/selfme/blob/main/LICENSE">
+              MIT license
+              <svg class="icon" aria-hidden="true" width="14" height="14">
+                <use href="../assets/icons.svg#up-right"></use>
+              </svg>
+            </a>
+          </div>
+          <a href="https://github.com/Q1D40/selfme/tree/main/apps/studio">
+            <svg class="icon" aria-hidden="true" width="18" height="18"><use href="../assets/icons.svg#folder"></use></svg>
+            <code>apps/studio</code>
+            <span>Chat and previews</span>
+            <svg class="icon" aria-hidden="true" width="15" height="15"><use href="../assets/icons.svg#up-right"></use></svg>
+          </a>
+          <a href="https://github.com/Q1D40/selfme/tree/main/apps/desktop">
+            <svg class="icon" aria-hidden="true" width="18" height="18"><use href="../assets/icons.svg#folder"></use></svg>
+            <code>apps/desktop</code>
+            <span>Desktop integration</span>
+            <svg class="icon" aria-hidden="true" width="15" height="15"><use href="../assets/icons.svg#up-right"></use></svg>
+          </a>
+          <a href="https://github.com/Q1D40/selfme/tree/main/packages/engine">
+            <svg class="icon" aria-hidden="true" width="18" height="18"><use href="../assets/icons.svg#folder"></use></svg>
+            <code>packages/engine</code>
+            <span>Tasks and context</span>
+            <svg class="icon" aria-hidden="true" width="15" height="15"><use href="../assets/icons.svg#up-right"></use></svg>
+          </a>
+          <a href="https://github.com/Q1D40/selfme/tree/main/resources/capabilities">
+            <svg class="icon" aria-hidden="true" width="18" height="18"><use href="../assets/icons.svg#folder"></use></svg>
+            <code>resources/capabilities</code>
+            <span>Skills and plugins</span>
+            <svg class="icon" aria-hidden="true" width="15" height="15"><use href="../assets/icons.svg#up-right"></use></svg>
+          </a>
+        </div>
+      </section>
+      <section id="get" class="get wrap" aria-labelledby="get-heading">
+        <div>
+          <h2 id="get-heading">Get SelfMe</h2>
+          <p>For macOS and Windows. No SelfMe account required.</p>
+        </div>
+        <div class="acquire">
+          <a class="button" href="docs/install.html">
+            Installation guide
+            <svg class="icon" aria-hidden="true" width="17" height="17"><use href="../assets/icons.svg#right"></use></svg>
+          </a>
+        </div>
+      </section>
+    </main>
+    <footer>
+      <div class="wrap">
+        <a href="#top" class="brand">
+          <img width="117" height="39" alt="SelfMe" src="../assets/selfme-logo-wordmark-dark.svg" />
+        </a>
+        <div>
+          <h3>Get started</h3>
+          <a href="docs/">Quick start</a>
+          <a href="docs/install.html">Installation</a>
+          <a href="docs/tools.html">Connect an AI tool</a>
+          <a href="docs/tool-errors.html">Troubleshooting</a>
+        </div>
+        <div>
+          <h3>Community</h3>
+          <a href="https://github.com/Q1D40/selfme">Desktop source</a>
+          <a href="https://github.com/Q1D40/selfme-website">Website source</a>
+          <a href="https://github.com/Q1D40/selfme/blob/main/CONTRIBUTING.md#english">Contributing</a>
+          <a href="https://github.com/Q1D40/selfme/issues">Report an issue</a>
+          <a href="https://github.com/Q1D40/selfme/releases">Releases</a>
+        </div>
+        <div>
+          <h3>Trust and policies</h3>
+          <a href="https://github.com/Q1D40/selfme/blob/main/PRIVACY.md#english">App privacy</a>
+          <a href="https://github.com/Q1D40/selfme-website/blob/main/PRIVACY.md#english">Website privacy</a>
+          <a href="https://github.com/Q1D40/selfme/blob/main/SECURITY.md#english">Security</a>
+          <a href="https://github.com/Q1D40/selfme/blob/main/TRADEMARK.md#english">Brand policy</a>
+        </div>
+      </div>
+      <div class="fine wrap">
+        <span>© 2026 SelfMe</span>
+        <a href="https://github.com/Q1D40/selfme-website/blob/main/LICENSE">Site license</a>
+        <a href="https://github.com/Q1D40/selfme-website/blob/main/THIRD_PARTY.md">Third-party notices</a>
+      </div>
+    </footer>
+    <dialog class="downloads" id="installers" aria-labelledby="downloads-heading">
+      <div class="downloads-top">
+        <h2 id="downloads-heading">Download SelfMe</h2>
+        <form method="dialog">
+          <button aria-label="Close">
+            <svg class="icon" aria-hidden="true" width="18" height="18"><use href="../assets/icons.svg#close"></use></svg>
+          </button>
+        </form>
+      </div>
+      <div class="packages"></div>
+      <div class="downloads-help">
+        <a href="docs/install.html#choose">
+          Which version?
+          <svg class="icon" aria-hidden="true" width="15" height="15"><use href="../assets/icons.svg#right"></use></svg>
+        </a>
+        <a class="releases" href="https://github.com/Q1D40/selfme/releases">
+          All releases
+          <svg class="icon" aria-hidden="true" width="14" height="14"><use href="../assets/icons.svg#up-right"></use></svg>
+        </a>
+      </div>
+    </dialog>
+    <dialog class="viewer" aria-label="Screenshot viewer">
+      <form method="dialog">
+        <button class="zoom-level" type="button" aria-label="Zoom in" data-fit="Fit to window" data-zoom="Zoom in">
+          <svg class="icon" aria-hidden="true" width="20" height="20"><use href="../assets/icons.svg#magnify"></use></svg
+          ><svg class="icon" aria-hidden="true" width="20" height="20"><use href="../assets/icons.svg#fit"></use></svg>
+        </button>
+        <button aria-label="Close">
+          <svg aria-hidden="true" class="icon" width="23" height="23"><use href="../assets/icons.svg#close"></use></svg>
+        </button>
+      </form>
+      <div class="pan" tabindex="0"><img alt="" draggable="false" /></div>
+    </dialog>
+    <dialog class="cinema" aria-labelledby="film-title">
+      <div class="cinema-top">
+        <h2 id="film-title" tabindex="-1" autofocus>Building cross-store returns for a retail app with SelfMe</h2>
+        <form method="dialog">
+          <button aria-label="Close video">
+            <svg aria-hidden="true" class="icon" width="20" height="20"><use href="../assets/icons.svg#close"></use></svg>
+          </button>
+        </form>
+      </div>
+      <div class="film-stage">
+        <video controls playsinline preload="none" aria-labelledby="film-title">
+          <source src="../assets/landing/tour-en.mp4" type="video/mp4" />
+          <source src="../assets/landing/tour-en.webm" type="video/webm" />
+          <track kind="captions" src="../assets/landing/tour-en.vtt" srclang="en" label="English" default />
+        </video>
+        <div class="film-caption" aria-hidden="true" hidden></div>
+        <div class="film-controls" role="group" aria-label="Playback controls" hidden>
+          <button type="button" class="film-toggle" aria-label="Play" data-pause="Pause" data-replay="Replay">
+            <svg aria-hidden="true" class="icon" width="22" height="22">
+              <use href="../assets/icons.svg#media-play"></use>
+            </svg>
+          </button>
+          <span class="film-clock" aria-hidden="true">
+            <span class="elapsed">0:00</span>
+            <span>/</span>
+            <span class="duration">0:48</span>
+          </span>
+          <div class="film-timeline">
+            <input class="film-seek" type="range" min="0" max="48" step="0.1" value="0" aria-label="Playback position" />
+            <span class="film-time-tip" aria-hidden="true" hidden></span>
+          </div>
+          <div class="film-sound">
+            <button type="button" class="film-mute" aria-label="Mute" data-unmute="Unmute">
+              <svg aria-hidden="true" class="icon" width="20" height="20"><use href="../assets/icons.svg#sound"></use></svg>
+            </button>
+            <input class="film-volume" type="range" min="0" max="100" value="100" aria-label="Volume" />
+          </div>
+          <button
+            type="button"
+            class="film-subtitles"
+            aria-label="Captions"
+            aria-pressed="true"
+            data-show="Show captions"
+            data-hide="Hide captions"
+          >
+            <svg aria-hidden="true" class="icon" width="21" height="21">
+              <use href="../assets/icons.svg#subtitles"></use>
+            </svg>
+          </button>
+          <button type="button" class="film-fullscreen" aria-label="Enter fullscreen" data-exit="Exit fullscreen">
+            <svg aria-hidden="true" class="icon" width="21" height="21"><use href="../assets/icons.svg#expand"></use></svg>
+          </button>
+        </div>
+        <div class="film-fallback" hidden>
+          <a href="../assets/landing/workspace-en.webp" aria-label="View the retail app’s project outline">
+            <img width="2560" height="1484" alt="Project outline and checkout code for a retail app" />
+          </a>
+          <div>
+            <p role="status">Video unavailable</p>
+            <button class="film-retry" type="button">
+              <svg class="icon" aria-hidden="true" width="16" height="16">
+                <use href="../assets/icons.svg#media-replay"></use>
+              </svg>
+              Retry
+            </button>
+          </div>
+        </div>
+      </div>
+    </dialog>
+  </body>
+</html>

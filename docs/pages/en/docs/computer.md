@@ -1,0 +1,44 @@
+---
+description: "Choose a window on macOS or Windows. Distinguish viewing, control and foreground input, and learn to take over or stop."
+---
+
+# Computer Use
+
+Computer Use lets you inspect a running app or reproduce an interaction in a desktop window. Specify the target and permitted actions.
+
+## Check device permissions {#permission}
+
+Go to **Settings → Computer Use → Check permission**. This checks operating system access. Each task still has a target and a scope to confirm.
+
+| System | What to check |
+| --- | --- |
+| macOS | **Screen recording** captures the window. **Accessibility** supports interaction. Open the relevant system setting, verify the running copy of SelfMe, reopen it if the system requests it, and check again. |
+| Windows | Check **Window capture** and **Mouse and keyboard**. A locked desktop, protected screen or window running at a different privilege level can still be unavailable. |
+
+<GuideShot image="screen" alt="Both checks are ready on Windows. You still select the window and confirm access for each task." width="1560" height="438" />
+
+A tool with native computer control may show its own prompts and pointer. Check the tool, target and access requested this time. [Conversation permissions](./approvals.md) also apply.
+
+## Select a window and review access {#try}
+
+Use `+` in the composer to select Computer Use, or describe the target app and task. Before opening or quitting an app, check its identity, window title and unsaved work. Narrow down windows with similar names and hide sensitive information.
+
+1. **View** · Check the selected window before allowing viewing. Its contents can be shared with the tool for this task. Ask it to describe the current view and confirm it has the correct version and window.
+
+<GuideShot image="window" alt="The request names the target app. Calculator is the selected window in this illustration." width="1396" height="298" />
+
+2. **Control** · Specify what to click or type, what to check and where to stop. Confirm the target before allowing control. Start with a reversible change such as switching tabs and reading the title. Compare the window with the activity record.
+
+<GuideShot image="grant-control" alt="Allow control permits interaction with the target. Pause first to take over yourself." width="1440" height="302" />
+
+For external submissions, deletion, purchases or overwrites, ask the tool to stop before committing. Handle system confirmation dialogs yourself.
+
+## When the task shares your mouse {#control}
+
+Some actions can run independently in the target window. If you see **This step needs the foreground**, the task will share desktop input. Select **Allow foreground input** when ready to yield control. Avoid changing focus, typing or resizing the window during that step.
+
+Pause before taking over. If SelfMe is waiting for you to finish, complete your action and check the target again before resuming. After **End control**, check whether the chat task still has other work. To stop the entire task, see [ending a task](./tasks.md#pause).
+
+## The pointer moved but the screen did not change {#errors}
+
+Check for overlays, dialogs or layout changes. Ask for a fresh observation and have the tool report the current state before retrying a missing step. For submissions, messages, deletions or payments, check the target application’s records first to avoid duplicates.

@@ -1,0 +1,1138 @@
+<!doctype html>
+<html lang="zh-Hans">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="theme-color" content="#0b0c0e" />
+    <title>SelfMe — 开源桌面智能体应用</title>
+    <meta
+      name="description"
+      content="在 macOS 和 Windows 上用 Codex、Claude Code 等 AI 工具推进项目。SelfMe 帮你接上不同对话里做过的决定，了解进展、验证结果和仍需你判断的问题。"
+    />
+    <link rel="canonical" href="https://selfme.ai/" />
+    <link rel="alternate" hreflang="zh-Hans" href="https://selfme.ai/" />
+    <link rel="alternate" hreflang="en" href="https://selfme.ai/en/" />
+    <link rel="alternate" hreflang="x-default" href="https://selfme.ai/" />
+    <link rel="license" type="text/plain" href="LICENSE" />
+    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="assets/favicon.ico" sizes="any" />
+    <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
+    <link rel="mask-icon" href="assets/safari-pinned-tab.svg" color="#008c77" />
+    <link rel="stylesheet" href="styles/main.css" />
+    <link rel="stylesheet" href="styles/player.css" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="SelfMe" />
+    <meta property="og:locale" content="zh_CN" />
+    <meta property="og:locale:alternate" content="en_US" />
+    <meta property="og:url" content="https://selfme.ai/" />
+    <meta property="og:title" content="SelfMe — 开源桌面智能体应用" />
+    <meta
+      property="og:description"
+      content="在 macOS 和 Windows 上用 Codex、Claude Code 等 AI 工具推进项目。SelfMe 帮你接上不同对话里做过的决定，了解进展、验证结果和仍需你判断的问题。"
+    />
+    <meta property="og:image" content="https://selfme.ai/assets/landing/share-zh.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="SelfMe 中的连锁门店系统项目大纲与跨店退货代码" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="SelfMe — 开源桌面智能体应用" />
+    <meta
+      name="twitter:description"
+      content="在 macOS 和 Windows 上用 Codex、Claude Code 等 AI 工具推进项目。SelfMe 帮你接上不同对话里做过的决定，了解进展、验证结果和仍需你判断的问题。"
+    />
+    <meta name="twitter:image" content="https://selfme.ai/assets/landing/share-zh.png" />
+    <meta name="twitter:image:alt" content="SelfMe 中的连锁门店系统项目大纲与跨店退货代码" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "SoftwareApplication",
+        "name": "SelfMe",
+        "url": "https://selfme.ai/",
+        "applicationCategory": "ProductivityApplication",
+        "operatingSystem": ["macOS", "Windows"],
+        "description": "在 macOS 和 Windows 上用 Codex、Claude Code 等 AI 工具推进项目。SelfMe 帮你接上不同对话里做过的决定，了解进展、验证结果和仍需你判断的问题。",
+        "inLanguage": "zh-Hans",
+        "screenshot": "https://selfme.ai/assets/landing/workspace-zh.webp",
+        "license": "https://github.com/Q1D40/selfme/blob/main/LICENSE",
+        "sameAs": "https://github.com/Q1D40/selfme"
+      }
+    </script>
+    <script defer src="scripts/release-model.js"></script>
+    <script defer src="scripts/release.js"></script>
+    <script defer src="scripts/main.js"></script>
+    <script defer src="scripts/player.js"></script>
+    <script defer src="scripts/downloads.js"></script>
+  </head>
+  <body id="top">
+    <a class="skip" href="#main">跳到正文</a>
+    <header class="topbar">
+      <div class="wrap bar">
+        <a href="#top" class="brand">
+          <img width="117" height="39" alt="SelfMe" src="assets/selfme-logo-wordmark-dark.svg" />
+        </a>
+
+        <nav id="navigation" aria-label="主导航">
+          <a href="docs/">文档</a>
+          <a class="repo" href="https://github.com/Q1D40/selfme" aria-label="GitHub">
+            <svg class="icon" aria-hidden="true" width="19" height="19"><use href="assets/icons.svg#github"></use></svg>
+            <span>GitHub</span>
+            <svg class="icon" aria-hidden="true" width="13" height="13"><use href="assets/icons.svg#up-right"></use></svg>
+          </a>
+          <details class="language">
+            <summary aria-label="选择语言，当前为简体中文">
+              <svg class="icon" aria-hidden="true" width="18" height="18"><use href="assets/icons.svg#globe"></use></svg>
+              <span>简体中文</span>
+              <svg class="icon" aria-hidden="true" width="14" height="14"><use href="assets/icons.svg#chevron"></use></svg>
+            </summary>
+            <div>
+              <a href="./" hreflang="zh-Hans" lang="zh-Hans" aria-current="page">
+                简体中文
+                <svg class="icon" aria-hidden="true" width="16" height="16"><use href="assets/icons.svg#check"></use></svg>
+              </a>
+              <a href="en/" hreflang="en" lang="en">English</a>
+            </div>
+          </details>
+        </nav>
+        <div class="acquire compact" hidden></div>
+      </div>
+    </header>
+    <main id="main">
+      <section class="opening wrap" aria-labelledby="headline">
+        <div class="intro" id="download">
+          <h1 id="headline">
+            和 AI 一起，
+            <br />
+            <span>把复杂的事做明白。</span>
+          </h1>
+          <div class="lead">
+            <p>
+              SelfMe 是一款开源桌面智能体应用。在 macOS 或 Windows 上用 Codex、Claude&nbsp;Code
+              等工具推进项目，随时看清 AI 做了什么、哪些事还需要你决定。
+            </p>
+            <div class="primary-actions">
+              <div class="acquire">
+                <a class="button primary" href="docs/">
+                  快速开始
+                  <svg class="icon" aria-hidden="true" width="17" height="17"><use href="assets/icons.svg#right"></use></svg>
+                </a>
+              </div>
+              <a
+                class="watch"
+                href="assets/landing/tour-zh.mp4"
+                aria-label="观看演示，用 SelfMe 给连锁门店系统开发跨店退货功能，48 秒，中文旁白"
+              >
+                <svg class="icon" aria-hidden="true" width="22" height="22"><use href="assets/icons.svg#play"></use></svg>
+                观看演示
+                <span>0:48</span>
+              </a>
+            </div>
+            <span class="edition"><a href="https://github.com/Q1D40/selfme/releases">所有版本</a></span>
+          </div>
+        </div>
+        <figure id="demo">
+          <a
+            class="capture workspace"
+            href="assets/landing/workspace-zh.webp"
+            aria-label="放大查看 · 连锁门店系统的项目大纲和退货代码"
+          >
+            <picture>
+              <source media="(max-width: 700px)" srcset="assets/landing/view-zh.webp" width="742" height="822" />
+              <img
+                width="2560"
+                height="1484"
+                src="assets/landing/workspace-zh.webp"
+                alt="在 SelfMe 中开发连锁门店系统。大纲列出跨店退货的适用范围和已验证的行为，右侧是对应的收银台代码。"
+                fetchpriority="high"
+              />
+            </picture>
+            <span class="expand">
+              <svg aria-hidden="true" class="icon" width="16" height="16"><use href="assets/icons.svg#expand"></use></svg>
+            </span>
+          </a>
+        </figure>
+      </section>
+      <section id="tools" class="tools wrap" aria-labelledby="tools-title">
+        <h2 id="tools-title">继续使用你熟悉的 AI 工具</h2>
+        <ul>
+          <li>
+            <img width="32" height="32" alt="" src="assets/landing/tools/codex.webp" />
+            Codex
+          </li>
+          <li>
+            <img width="32" height="32" alt="" src="assets/landing/tools/claude-code.webp" />
+            Claude Code
+          </li>
+          <li>
+            <img width="32" height="32" alt="" src="assets/landing/tools/antigravity.webp" />
+            Antigravity CLI
+          </li>
+          <li>
+            <img width="32" height="32" alt="" src="assets/landing/tools/grok-build.webp" />
+            Grok Build
+          </li>
+          <li>
+            <img width="32" height="32" alt="" src="assets/landing/tools/kimi-code.webp" />
+            Kimi Code
+          </li>
+          <li>
+            <img width="32" height="32" alt="" src="assets/landing/tools/qwen-code.webp" />
+            Qwen Code
+          </li>
+          <li>
+            <img width="32" height="32" alt="" src="assets/landing/tools/minimax-code.webp" />
+            MiniMax Code
+          </li>
+          <li>
+            <img width="32" height="32" alt="" src="assets/landing/tools/deepseek-harness.svg" />
+            DeepSeek Harness
+          </li>
+        </ul>
+        <p>
+          接入一款即可开始，沿用本机配置。可用模型和费用取决于你选择的服务。
+          <a class="more" href="docs/tools.html">
+            接入指南
+            <svg class="icon" aria-hidden="true" width="16" height="16"><use href="assets/icons.svg#right"></use></svg>
+          </a>
+        </p>
+      </section>
+      <section class="chapter wrap" id="features" aria-labelledby="context-heading">
+        <div class="copy">
+          <h2 id="context-heading">
+            对话分开聊，
+            <br />
+            项目连起来看。
+          </h2>
+          <div class="choices">
+            <article class="choice" data-detail="outline">
+              <h3>
+                <button disabled aria-expanded="true" aria-controls="read-outline">
+                  <svg class="icon" aria-hidden="true" width="19" height="19">
+                    <use href="assets/icons.svg#outline"></use>
+                  </svg>
+                  一眼看清项目进展
+                  <svg class="icon" aria-hidden="true" width="16" height="16"><use href="assets/icons.svg#plus"></use></svg>
+                </button>
+              </h3>
+              <div id="read-outline" class="explanation">
+                <p>
+                  给连锁门店系统加上跨店退货，牵动了收银、库存和结算。项目大纲里，分卡退款和积分冲回已通过验证，门店日结还没核对。
+                </p>
+                <a class="more" href="docs/outline.html">
+                  了解项目大纲
+                  <svg class="icon" aria-hidden="true" width="16" height="16"><use href="assets/icons.svg#right"></use></svg>
+                </a>
+                <div class="stage">
+                  <a
+                    class="capture outline"
+                    href="assets/landing/outline-zh.webp"
+                    aria-label="放大查看 · 连锁门店系统已验证和待核对的功能"
+                  >
+                    <picture>
+                      <source
+                        media="(max-width: 540px)"
+                        srcset="assets/landing/narrow-outline-zh.webp"
+                        width="904"
+                        height="530"
+                      />
+                      <img
+                        width="1522"
+                        height="1080"
+                        src="assets/landing/outline-zh.webp"
+                        alt="门店系统的项目大纲。跨店退货、礼品卡和银行卡组合退款、积分冲回等五项已验证，门店日结待核对。"
+                      />
+                    </picture>
+                    <span class="expand">
+                      <svg class="icon" aria-hidden="true" width="16" height="16">
+                        <use href="assets/icons.svg#expand"></use>
+                      </svg>
+                    </span>
+                  </a>
+                </div>
+              </div>
+            </article>
+            <article class="choice" data-detail="context">
+              <h3>
+                <button disabled aria-expanded="true" aria-controls="read-context">
+                  <svg aria-hidden="true" class="icon" width="19" height="19">
+                    <use href="assets/icons.svg#branch"></use>
+                  </svg>
+                  沿用之前的决定
+                  <svg aria-hidden="true" class="icon" width="16" height="16"><use href="assets/icons.svg#plus"></use></svg>
+                </button>
+              </h3>
+              <div id="read-context" class="explanation">
+                <p>退款和库存是在两段对话里定的。开发跨店退货时，SelfMe 把两条约定一起带进来。想知道当初为什么这么定，还能回到原对话。</p>
+                <a class="more" href="docs/context.html">
+                  查看项目背景
+                  <svg class="icon" aria-hidden="true" width="16" height="16"><use href="assets/icons.svg#right"></use></svg>
+                </a>
+                <div class="stage">
+                  <a class="capture context" href="assets/landing/context-zh.webp" aria-label="放大查看 · 这次工作沿用的两条约定">
+                    <picture>
+                      <source
+                        media="(max-width: 540px)"
+                        srcset="assets/landing/narrow-context-zh.webp"
+                        width="668"
+                        height="700"
+                      />
+                      <img
+                        width="1314"
+                        height="668"
+                        src="assets/landing/context-zh.webp"
+                        alt="本轮背景列出上周的两条决定。钱按原支付方式分开退，退货由收货门店质检合格后再上架。下方展开了原文引用。"
+                      />
+                    </picture>
+                    <span class="expand">
+                      <svg aria-hidden="true" class="icon" width="16" height="16">
+                        <use href="assets/icons.svg#expand"></use>
+                      </svg>
+                    </span>
+                  </a>
+                </div>
+              </div>
+            </article>
+            <article class="choice" data-detail="decisions">
+              <h3>
+                <button disabled aria-expanded="true" aria-controls="read-decisions">
+                  <svg aria-hidden="true" class="icon" width="19" height="19">
+                    <use href="assets/icons.svg#topics"></use>
+                  </svg>
+                  记下还没谈完的事
+                  <svg aria-hidden="true" class="icon" width="16" height="16"><use href="assets/icons.svg#plus"></use></svg>
+                </button>
+              </h3>
+              <div id="read-decisions" class="explanation">
+                <p>开发到一半，想到加盟店之间还要结算。说一句「先记下来」，手头的工作照常推进。下次回来，哪些事还没谈，哪些已经落实，一目了然。</p>
+                <a class="more" href="docs/discussions.html">
+                  查看讨论清单
+                  <svg class="icon" aria-hidden="true" width="16" height="16"><use href="assets/icons.svg#right"></use></svg>
+                </a>
+                <div class="stage">
+                  <a
+                    class="capture decisions"
+                    href="assets/landing/decisions-zh.webp"
+                    aria-label="放大查看 · 记下还没谈完的事"
+                  >
+                    <picture>
+                      <source
+                        media="(max-width: 540px)"
+                        srcset="assets/landing/narrow-decisions-zh.webp"
+                        width="792"
+                        height="788"
+                      />
+                      <img
+                        width="1080"
+                        height="788"
+                        src="assets/landing/decisions-zh.webp"
+                        alt="加盟店之间怎么结算仍待讨论。客服先登记、门店收货后退款，以及由收货门店质检，两项决定都已落实。"
+                      />
+                    </picture>
+                    <span class="expand">
+                      <svg aria-hidden="true" class="icon" width="16" height="16">
+                        <use href="assets/icons.svg#expand"></use>
+                      </svg>
+                    </span>
+                  </a>
+                </div>
+              </div>
+            </article>
+            <article class="choice" data-detail="collaboration">
+              <h3>
+                <button disabled aria-expanded="true" aria-controls="read-collaboration">
+                  <svg aria-hidden="true" class="icon" width="19" height="19">
+                    <use href="assets/icons.svg#people"></use>
+                  </svg>
+                  让专家独立验收
+                  <svg aria-hidden="true" class="icon" width="16" height="16"><use href="assets/icons.svg#plus"></use></svg>
+                </button>
+              </h3>
+              <div id="read-collaboration" class="explanation">
+                <p>一位专家负责实现，另一位独立验收。验收专家试了一个容易漏掉的顺序，先找客服，再去门店。同一件外套，竟然退了两次钱。</p>
+                <a class="more" href="docs/collaboration.html">
+                  了解专家协作
+                  <svg class="icon" aria-hidden="true" width="16" height="16"><use href="assets/icons.svg#right"></use></svg>
+                </a>
+                <div class="stage">
+                  <a
+                    class="capture collaboration"
+                    href="assets/landing/collaboration-zh.webp"
+                    aria-label="放大查看 · 实现专家和验收专家各自交付了什么"
+                  >
+                    <picture>
+                      <source
+                        media="(max-width: 540px)"
+                        srcset="assets/landing/narrow-collaboration-zh.webp"
+                        width="664"
+                        height="570"
+                      />
+                      <img
+                        width="1292"
+                        height="492"
+                        src="assets/landing/collaboration-zh.webp"
+                        alt="实现专家用 Codex 让客服和门店共用一张退货单。验收专家用 Claude Code 再次扫码，确认只退了 ¥680，24 项测试全部通过。"
+                      />
+                    </picture>
+                    <span class="expand">
+                      <svg aria-hidden="true" class="icon" width="16" height="16">
+                        <use href="assets/icons.svg#expand"></use>
+                      </svg>
+                    </span>
+                  </a>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+      <section class="review wrap" id="review" aria-labelledby="review-heading">
+        <div class="review-copy">
+          <h2 id="review-heading">
+            改动完成了。
+            <br />
+            问题解决了吗？
+          </h2>
+          <p>
+            <strong class="feature-name">
+              <svg class="icon" aria-hidden="true" width="19" height="19"><use href="assets/icons.svg#sparkles"></use></svg>
+              体验并检查
+            </strong>
+            让 SelfMe 走一遍实际流程。重复退款是要修的问题，小票上是否分列两张卡的金额是另一项建议。你选定范围，SelfMe 修改并复验。
+          </p>
+          <a class="more" href="docs/improve.html">
+            如何检查和复验
+            <svg class="icon" aria-hidden="true" width="16" height="16"><use href="assets/icons.svg#right"></use></svg>
+          </a>
+          <div class="follow-up">
+            <p>
+              开启
+              <strong class="feature-name">
+                <svg class="icon" aria-hidden="true" width="19" height="19"><use href="assets/icons.svg#refresh"></use></svg>
+                持续改进
+              </strong>
+              后，SelfMe 会跟进后续改动，检查旧问题有没有再次出现。
+            </p>
+            <a class="more" href="docs/continuous.html">
+              如何设置后续检查
+              <svg class="icon" aria-hidden="true" width="16" height="16"><use href="assets/icons.svg#right"></use></svg>
+            </a>
+          </div>
+        </div>
+        <div class="comparison">
+          <div class="compare-tools" hidden role="group" aria-label="切换检查记录">
+            <button aria-controls="inspection">检查发现</button>
+            <button aria-controls="verification">修复后复验</button>
+          </div>
+          <figure id="inspection">
+            <a
+              class="capture inspect"
+              href="assets/landing/inspect-zh.webp"
+              aria-label="放大查看 · 门店系统的重复退款问题和小票改进建议"
+            >
+              <picture>
+                <source media="(max-width: 540px)" srcset="assets/landing/narrow-inspect-zh.webp" width="664" height="700" />
+                <img
+                  width="1320"
+                  height="656"
+                  src="assets/landing/inspect-zh.webp"
+                  alt="顾客先找客服，再到店退货。实付 ¥680，两个渠道合计退了 ¥1,360。本次只选中重复退款问题。"
+                />
+              </picture>
+              <span class="expand">
+                <svg aria-hidden="true" class="icon" width="16" height="16"><use href="assets/icons.svg#expand"></use></svg>
+              </span>
+            </a>
+          </figure>
+          <figure id="verification">
+            <a
+              class="capture verified"
+              href="assets/landing/verified-zh.webp"
+              aria-label="放大查看 · 同一张退货单再次扫码后的实测结果"
+            >
+              <picture>
+                <source
+                  media="(max-width: 540px)"
+                  srcset="assets/landing/narrow-verified-zh.webp"
+                  width="664"
+                  height="514"
+                />
+                <img
+                  width="1320"
+                  height="478"
+                  src="assets/landing/verified-zh.webp"
+                  alt="收银台沿用客服登记的 R-1042。礼品卡退 ¥200，银行卡退 ¥480，再扫一次总额仍为 ¥680。复验记录附有测试文件。"
+                />
+              </picture>
+              <span class="expand">
+                <svg aria-hidden="true" class="icon" width="16" height="16"><use href="assets/icons.svg#expand"></use></svg>
+              </span>
+            </a>
+          </figure>
+        </div>
+      </section>
+      <section class="methods wrap" id="methods" aria-labelledby="methods-title">
+        <div>
+          <h2 id="methods-title">
+            把验收标准
+            <br />
+            写进工作流程。
+          </h2>
+          <p>
+            <strong class="feature-name">
+              <svg class="icon" aria-hidden="true" width="19" height="19"><use href="assets/icons.svg#workbench"></use></svg>
+              专业工作台
+            </strong>
+            把工作流程、配套技能和专家一起带进对话。展开每一步，就能看到要交付什么，怎样才算完成。
+          </p>
+          <p>你可以从已有的进度接着做，也可以复制工作台，按自己的要求调整步骤和标准。</p>
+          <a class="more" href="docs/catalog.html">
+            浏览全部 16 个内置工作台
+            <svg aria-hidden="true" class="icon" width="16" height="16"><use href="assets/icons.svg#right"></use></svg>
+          </a>
+        </div>
+        <div class="flows">
+          <div class="flow-tools" role="group" aria-label="选择内置工作台" hidden>
+            <button aria-controls="flow-agent">智能体开发</button>
+            <button aria-controls="flow-research">竞品研究</button>
+            <button aria-controls="flow-deck">演示文稿制作</button>
+          </div>
+          <article class="flow" id="flow-agent">
+            <h3>智能体开发</h3>
+            <ol>
+              <li>
+                <details name="stage-agent" open>
+                  <summary>
+                    <span>01</span>
+                    明确任务和运行方式
+                    <svg aria-hidden="true" class="icon" width="16" height="16">
+                      <use href="assets/icons.svg#plus"></use>
+                    </svg>
+                  </summary>
+                  <div class="criteria">
+                    <p>
+                      <strong>阶段成果</strong>
+                      写清要完成的任务、使用的模型和工具，以及哪些操作需要授权。
+                    </p>
+                    <p>
+                      <strong>完成条件</strong>
+                      举出一个应当完成的请求，和一个必须停下来确认的请求。
+                    </p>
+                  </div>
+                </details>
+              </li>
+              <li>
+                <details name="stage-agent">
+                  <summary>
+                    <span>02</span>
+                    把预期写成测试用例
+                    <svg aria-hidden="true" class="icon" width="16" height="16">
+                      <use href="assets/icons.svg#plus"></use>
+                    </svg>
+                  </summary>
+                  <div class="criteria">
+                    <p>
+                      <strong>阶段成果</strong>
+                      列出输入、预期结果，以及必须执行或禁止执行的动作。
+                    </p>
+                    <p>
+                      <strong>完成条件</strong>
+                      覆盖正常和边界情况、信息不足及工具故障，另留一条新请求用于验收。
+                    </p>
+                  </div>
+                </details>
+              </li>
+              <li>
+                <details name="stage-agent">
+                  <summary>
+                    <span>03</span>
+                    做出能独立运行的智能体
+                    <svg aria-hidden="true" class="icon" width="16" height="16">
+                      <use href="assets/icons.svg#plus"></use>
+                    </svg>
+                  </summary>
+                  <div class="criteria">
+                    <p>
+                      <strong>阶段成果</strong>
+                      交付可运行的代码和启动说明，接入模型与工具。
+                    </p>
+                    <p>
+                      <strong>完成条件</strong>
+                      离开开发对话也能启动，能根据工具的实际返回决定下一步。
+                    </p>
+                  </div>
+                </details>
+              </li>
+              <li>
+                <details name="stage-agent">
+                  <summary>
+                    <span>04</span>
+                    核对实际操作和结果
+                    <svg aria-hidden="true" class="icon" width="16" height="16">
+                      <use href="assets/icons.svg#plus"></use>
+                    </svg>
+                  </summary>
+                  <div class="criteria">
+                    <p>
+                      <strong>阶段成果</strong>
+                      记录每次对话、工具调用和测试环境里最终发生的变化。
+                    </p>
+                    <p>
+                      <strong>完成条件</strong>
+                      逐例比对回答与实际结果。未运行的用例单独列出。
+                    </p>
+                  </div>
+                </details>
+              </li>
+              <li>
+                <details name="stage-agent">
+                  <summary>
+                    <span>05</span>
+                    修复问题，重新验证
+                    <svg aria-hidden="true" class="icon" width="16" height="16">
+                      <use href="assets/icons.svg#plus"></use>
+                    </svg>
+                  </summary>
+                  <div class="criteria">
+                    <p>
+                      <strong>阶段成果</strong>
+                      保留修复前后的运行记录，标明哪些行为发生了变化。
+                    </p>
+                    <p>
+                      <strong>完成条件</strong>
+                      用相同条件重跑全部约定用例，确认修好了问题，也没有破坏原来的行为。
+                    </p>
+                  </div>
+                </details>
+              </li>
+              <li>
+                <details name="stage-agent">
+                  <summary>
+                    <span>06</span>
+                    交付可独立使用的智能体
+                    <svg aria-hidden="true" class="icon" width="16" height="16">
+                      <use href="assets/icons.svg#plus"></use>
+                    </svg>
+                  </summary>
+                  <div class="criteria">
+                    <p>
+                      <strong>阶段成果</strong>
+                      提供源文件、配置与复测说明，写清环境限制和所需权限。
+                    </p>
+                    <p>
+                      <strong>完成条件</strong>
+                      接手的人能按说明启动，用一道新任务验证实际结果。
+                    </p>
+                  </div>
+                </details>
+              </li>
+            </ol>
+            <dl>
+              <div>
+                <dt>
+                  <svg aria-hidden="true" class="icon" width="16" height="16">
+                    <use href="assets/icons.svg#layers"></use>
+                  </svg>
+                  配套技能
+                </dt>
+                <dd>智能体运行设计与实现 · 智能体行为评测 · 测试设计与执行</dd>
+              </div>
+              <div>
+                <dt>
+                  <svg aria-hidden="true" class="icon" width="16" height="16">
+                    <use href="assets/icons.svg#people"></use>
+                  </svg>
+                  协作专家
+                </dt>
+                <dd>架构专家 · 实现专家 · 验收专家</dd>
+              </div>
+            </dl>
+          </article>
+          <article class="flow" id="flow-research">
+            <h3>竞品研究</h3>
+            <ol>
+              <li>
+                <details name="stage-research" open>
+                  <summary>
+                    <span>01</span>
+                    确定用户和研究问题
+                    <svg aria-hidden="true" class="icon" width="16" height="16">
+                      <use href="assets/icons.svg#plus"></use>
+                    </svg>
+                  </summary>
+                  <div class="criteria">
+                    <p>
+                      <strong>阶段成果</strong>
+                      写明目标用户、使用场景和这次研究要帮助做的决定。
+                    </p>
+                    <p>
+                      <strong>完成条件</strong>
+                      把地区、角色和使用条件中会影响判断的因素列清楚。
+                    </p>
+                  </div>
+                </details>
+              </li>
+              <li>
+                <details name="stage-research">
+                  <summary>
+                    <span>02</span>
+                    查找竞品和替代方案
+                    <svg aria-hidden="true" class="icon" width="16" height="16">
+                      <use href="assets/icons.svg#plus"></use>
+                    </svg>
+                  </summary>
+                  <div class="criteria">
+                    <p>
+                      <strong>阶段成果</strong>
+                      记录现有产品和用户自行解决问题的办法，注明差异和出处。
+                    </p>
+                    <p>
+                      <strong>完成条件</strong>
+                      分清厂商描述、实际体验和推断。查不到的部分说明影响。
+                    </p>
+                  </div>
+                </details>
+              </li>
+              <li>
+                <details name="stage-research">
+                  <summary>
+                    <span>03</span>
+                    比较差异，提出建议
+                    <svg aria-hidden="true" class="icon" width="16" height="16">
+                      <use href="assets/icons.svg#plus"></use>
+                    </svg>
+                  </summary>
+                  <div class="criteria">
+                    <p>
+                      <strong>阶段成果</strong>
+                      按同一组问题比较，说明值得先做什么，哪些已有方案足够用。
+                    </p>
+                    <p>
+                      <strong>完成条件</strong>
+                      建议能追溯到观察或资料。未经证实的需求和付费意愿标为假设。
+                    </p>
+                  </div>
+                </details>
+              </li>
+              <li>
+                <details name="stage-research">
+                  <summary>
+                    <span>04</span>
+                    条件变化时更新结论
+                    <svg aria-hidden="true" class="icon" width="16" height="16">
+                      <use href="assets/icons.svg#plus"></use>
+                    </svg>
+                  </summary>
+                  <div class="criteria">
+                    <p>
+                      <strong>阶段成果</strong>
+                      针对新增竞品、价格或需求的变化，更新比较和建议。
+                    </p>
+                    <p>
+                      <strong>完成条件</strong>
+                      按原口径重算受影响的费用，保留仍有效的依据和查证日期。
+                    </p>
+                  </div>
+                </details>
+              </li>
+            </ol>
+            <dl>
+              <div>
+                <dt>
+                  <svg aria-hidden="true" class="icon" width="16" height="16">
+                    <use href="assets/icons.svg#layers"></use>
+                  </svg>
+                  配套技能
+                </dt>
+                <dd>资料调研 · 方案比较</dd>
+              </div>
+              <div>
+                <dt>
+                  <svg aria-hidden="true" class="icon" width="16" height="16">
+                    <use href="assets/icons.svg#people"></use>
+                  </svg>
+                  协作专家
+                </dt>
+                <dd>调研专家 · 方案评估专家</dd>
+              </div>
+            </dl>
+          </article>
+          <article class="flow" id="flow-deck">
+            <h3>演示文稿制作</h3>
+            <ol>
+              <li>
+                <details name="stage-deck" open>
+                  <summary>
+                    <span>01</span>
+                    明确听众和汇报目标
+                    <svg aria-hidden="true" class="icon" width="16" height="16">
+                      <use href="assets/icons.svg#plus"></use>
+                    </svg>
+                  </summary>
+                  <div class="criteria">
+                    <p>
+                      <strong>阶段成果</strong>
+                      写清听众关心的问题、希望促成的决定和时间限制。
+                    </p>
+                    <p>
+                      <strong>完成条件</strong>
+                      知道听众听完要做什么，也知道哪些事实还需确认。
+                    </p>
+                  </div>
+                </details>
+              </li>
+              <li>
+                <details name="stage-deck">
+                  <summary>
+                    <span>02</span>
+                    逐页安排观点和证据
+                    <svg aria-hidden="true" class="icon" width="16" height="16">
+                      <use href="assets/icons.svg#plus"></use>
+                    </svg>
+                  </summary>
+                  <div class="criteria">
+                    <p>
+                      <strong>阶段成果</strong>
+                      列出每一页的结论、图表、出处和讲述时长。
+                    </p>
+                    <p>
+                      <strong>完成条件</strong>
+                      关键数字能回到原表，预算、比例和趋势已重新核算。
+                    </p>
+                  </div>
+                </details>
+              </li>
+              <li>
+                <details name="stage-deck">
+                  <summary>
+                    <span>03</span>
+                    制作可编辑的演示文稿
+                    <svg aria-hidden="true" class="icon" width="16" height="16">
+                      <use href="assets/icons.svg#plus"></use>
+                    </svg>
+                  </summary>
+                  <div class="criteria">
+                    <p>
+                      <strong>阶段成果</strong>
+                      生成 PPTX、图表数据和演讲者备注。
+                    </p>
+                    <p>
+                      <strong>完成条件</strong>
+                      文字和图表能分别编辑，备注包含讲述提示和数据出处。
+                    </p>
+                  </div>
+                </details>
+              </li>
+              <li>
+                <details name="stage-deck">
+                  <summary>
+                    <span>04</span>
+                    逐页检查并交付
+                    <svg aria-hidden="true" class="icon" width="16" height="16">
+                      <use href="assets/icons.svg#plus"></use>
+                    </svg>
+                  </summary>
+                  <div class="criteria">
+                    <p>
+                      <strong>阶段成果</strong>
+                      交付源稿、预览和备注，标出已核对的页数。
+                    </p>
+                    <p>
+                      <strong>完成条件</strong>
+                      逐页检查换行、遮挡和图表。试改副本里的文字和数据，再打开核对。
+                    </p>
+                  </div>
+                </details>
+              </li>
+            </ol>
+            <dl>
+              <div>
+                <dt>
+                  <svg aria-hidden="true" class="icon" width="16" height="16">
+                    <use href="assets/icons.svg#layers"></use>
+                  </svg>
+                  配套技能
+                </dt>
+                <dd>演示文稿 · 数据核对</dd>
+              </div>
+              <div>
+                <dt>
+                  <svg aria-hidden="true" class="icon" width="16" height="16">
+                    <use href="assets/icons.svg#people"></use>
+                  </svg>
+                  协作专家
+                </dt>
+                <dd>文档专家 · 视觉设计专家</dd>
+              </div>
+            </dl>
+          </article>
+        </div>
+      </section>
+      <section class="extensions wrap" aria-labelledby="connect-heading" id="extensions">
+        <h2 id="connect-heading">把你的方法和工具带进对话。</h2>
+        <div>
+          <a href="docs/skills.html">
+            <svg aria-hidden="true" class="icon" width="32" height="32"><use href="assets/icons.svg#layers"></use></svg>
+            <h3>
+              技能
+              <svg aria-hidden="true" class="icon" width="15" height="15"><use href="assets/icons.svg#up-right"></use></svg>
+            </h3>
+            <p>把一套做法连同脚本和参考材料保存下来，随时复用。</p>
+          </a>
+          <a href="docs/plugins.html">
+            <svg aria-hidden="true" class="icon" width="32" height="32"><use href="assets/icons.svg#puzzle"></use></svg>
+            <h3>
+              插件
+              <svg aria-hidden="true" class="icon" width="15" height="15"><use href="assets/icons.svg#up-right"></use></svg>
+            </h3>
+            <p>将多项技能和工具装在一起，按任务需要调用。</p>
+          </a>
+          <a href="docs/connectors.html">
+            <svg aria-hidden="true" class="icon" width="32" height="32"><use href="assets/icons.svg#link"></use></svg>
+            <h3>
+              连接器
+              <svg aria-hidden="true" class="icon" width="15" height="15"><use href="assets/icons.svg#up-right"></use></svg>
+            </h3>
+            <p>连接 GitHub、腾讯文档或自己的 MCP 服务，让对话用上相关资料。</p>
+          </a>
+          <a href="docs/experts.html">
+            <svg aria-hidden="true" class="icon" width="32" height="32"><use href="assets/icons.svg#people"></use></svg>
+            <h3>
+              专家
+              <svg aria-hidden="true" class="icon" width="15" height="15"><use href="assets/icons.svg#up-right"></use></svg>
+            </h3>
+            <p>为不同分工设定工作指令和 AI 工具，在对话中直接提及专家。</p>
+          </a>
+          <a href="docs/browser.html">
+            <svg aria-hidden="true" class="icon" width="32" height="32"><use href="assets/icons.svg#globe"></use></svg>
+            <h3>
+              浏览器
+              <svg aria-hidden="true" class="icon" width="15" height="15"><use href="assets/icons.svg#up-right"></use></svg>
+            </h3>
+            <p>打开网页，查阅最新资料，或实际试一遍页面操作。</p>
+          </a>
+          <a href="docs/computer.html">
+            <svg aria-hidden="true" class="icon" width="32" height="32"><use href="assets/icons.svg#computer"></use></svg>
+            <h3>
+              电脑操作
+              <svg aria-hidden="true" class="icon" width="15" height="15"><use href="assets/icons.svg#up-right"></use></svg>
+            </h3>
+            <p>经你授权，在指定应用窗口里点击、输入并核对结果。</p>
+          </a>
+        </div>
+        <p>
+          项目记录保存在本机。使用 AI 工具或连接器时，相关内容可能发送给对应服务。
+          <a class="more" href="docs/privacy.html">
+            数据与权限
+            <svg class="icon" aria-hidden="true" width="16" height="16"><use href="assets/icons.svg#right"></use></svg>
+          </a>
+        </p>
+      </section>
+
+      <section class="open-source wrap" id="open-source" aria-labelledby="open-heading">
+        <div class="copy">
+          <h2 id="open-heading">
+            开放源码，
+            <br />
+            一起改进 SelfMe。
+          </h2>
+          <p>
+            桌面应用和官网都采用 MIT 许可证。你可以从一次问题反馈、一处文档修正开始，也可以深入了解 SelfMe
+            如何组织对话、调度工具和保存项目上下文。
+          </p>
+          <div>
+            <a class="more" href="https://github.com/Q1D40/selfme">
+              查看源码
+              <svg class="icon" aria-hidden="true" width="16" height="16"><use href="assets/icons.svg#up-right"></use></svg>
+            </a>
+            <a class="more source" href="https://github.com/Q1D40/selfme/blob/main/README.zh-CN.md#本地开发">
+              从源码构建
+              <svg class="icon" aria-hidden="true" width="16" height="16"><use href="assets/icons.svg#up-right"></use></svg>
+            </a>
+            <a class="more" href="https://github.com/Q1D40/selfme/blob/main/CONTRIBUTING.md">
+              参与贡献
+              <svg class="icon" aria-hidden="true" width="16" height="16"><use href="assets/icons.svg#up-right"></use></svg>
+            </a>
+          </div>
+        </div>
+        <div class="tree">
+          <div>
+            <svg class="icon" aria-hidden="true" width="22" height="22"><use href="assets/icons.svg#github"></use></svg>
+            SelfMe
+            <a href="https://github.com/Q1D40/selfme/blob/main/LICENSE">
+              MIT 许可证
+              <svg class="icon" aria-hidden="true" width="14" height="14"><use href="assets/icons.svg#up-right"></use></svg>
+            </a>
+          </div>
+          <a href="https://github.com/Q1D40/selfme/tree/main/apps/studio">
+            <svg class="icon" aria-hidden="true" width="18" height="18"><use href="assets/icons.svg#folder"></use></svg>
+            <code>apps/studio</code>
+            <span>对话与预览</span>
+            <svg class="icon" aria-hidden="true" width="15" height="15"><use href="assets/icons.svg#up-right"></use></svg>
+          </a>
+          <a href="https://github.com/Q1D40/selfme/tree/main/apps/desktop">
+            <svg class="icon" aria-hidden="true" width="18" height="18"><use href="assets/icons.svg#folder"></use></svg>
+            <code>apps/desktop</code>
+            <span>桌面集成</span>
+            <svg class="icon" aria-hidden="true" width="15" height="15"><use href="assets/icons.svg#up-right"></use></svg>
+          </a>
+          <a href="https://github.com/Q1D40/selfme/tree/main/packages/engine">
+            <svg class="icon" aria-hidden="true" width="18" height="18"><use href="assets/icons.svg#folder"></use></svg>
+            <code>packages/engine</code>
+            <span>任务执行与上下文</span>
+            <svg class="icon" aria-hidden="true" width="15" height="15"><use href="assets/icons.svg#up-right"></use></svg>
+          </a>
+          <a href="https://github.com/Q1D40/selfme/tree/main/resources/capabilities">
+            <svg class="icon" aria-hidden="true" width="18" height="18"><use href="assets/icons.svg#folder"></use></svg>
+            <code>resources/capabilities</code>
+            <span>技能与插件</span>
+            <svg class="icon" aria-hidden="true" width="15" height="15"><use href="assets/icons.svg#up-right"></use></svg>
+          </a>
+        </div>
+      </section>
+      <section id="get" class="get wrap" aria-labelledby="get-heading">
+        <div>
+          <h2 id="get-heading">获取 SelfMe</h2>
+          <p>支持 macOS 和 Windows，无需 SelfMe 账号。</p>
+        </div>
+        <div class="acquire">
+          <a class="button" href="docs/install.html">
+            查看安装指南
+            <svg class="icon" aria-hidden="true" width="17" height="17"><use href="assets/icons.svg#right"></use></svg>
+          </a>
+        </div>
+      </section>
+    </main>
+    <footer>
+      <div class="wrap">
+        <a href="#top" class="brand">
+          <img width="117" height="39" alt="SelfMe" src="assets/selfme-logo-wordmark-dark.svg" />
+        </a>
+        <div>
+          <h3>开始使用</h3>
+          <a href="docs/">快速开始</a>
+          <a href="docs/install.html">安装指南</a>
+          <a href="docs/tools.html">接入 AI 工具</a>
+          <a href="docs/tool-errors.html">故障排查</a>
+        </div>
+        <div>
+          <h3>开源社区</h3>
+          <a href="https://github.com/Q1D40/selfme">应用源码</a>
+          <a href="https://github.com/Q1D40/selfme-website">官网源码</a>
+          <a href="https://github.com/Q1D40/selfme/blob/main/CONTRIBUTING.md">参与贡献</a>
+          <a href="https://github.com/Q1D40/selfme/issues">报告问题</a>
+          <a href="https://github.com/Q1D40/selfme/releases">发行记录</a>
+        </div>
+        <div>
+          <h3>隐私与安全</h3>
+          <a href="https://github.com/Q1D40/selfme/blob/main/PRIVACY.md">应用隐私</a>
+          <a href="https://github.com/Q1D40/selfme-website/blob/main/PRIVACY.md">网站隐私</a>
+          <a href="https://github.com/Q1D40/selfme/blob/main/SECURITY.md">安全反馈</a>
+          <a href="https://github.com/Q1D40/selfme/blob/main/TRADEMARK.md">品牌使用</a>
+        </div>
+      </div>
+      <div class="fine wrap">
+        <span>© 2026 SelfMe</span>
+        <a href="https://github.com/Q1D40/selfme-website/blob/main/LICENSE">网站许可</a>
+        <a href="https://github.com/Q1D40/selfme-website/blob/main/THIRD_PARTY.md">第三方声明</a>
+      </div>
+    </footer>
+    <dialog class="downloads" id="installers" aria-labelledby="downloads-heading">
+      <div class="downloads-top">
+        <h2 id="downloads-heading">下载 SelfMe</h2>
+        <form method="dialog">
+          <button aria-label="关闭">
+            <svg class="icon" aria-hidden="true" width="18" height="18"><use href="assets/icons.svg#close"></use></svg>
+          </button>
+        </form>
+      </div>
+      <div class="packages"></div>
+      <div class="downloads-help">
+        <a href="docs/install.html#choose">
+          如何选择版本
+          <svg class="icon" aria-hidden="true" width="15" height="15"><use href="assets/icons.svg#right"></use></svg>
+        </a>
+        <a class="releases" href="https://github.com/Q1D40/selfme/releases">
+          所有版本
+          <svg class="icon" aria-hidden="true" width="14" height="14"><use href="assets/icons.svg#up-right"></use></svg>
+        </a>
+      </div>
+    </dialog>
+    <dialog class="viewer" aria-label="放大查看">
+      <form method="dialog">
+        <button class="zoom-level" type="button" aria-label="放大图片" data-fit="适应窗口" data-zoom="放大图片">
+          <svg class="icon" aria-hidden="true" width="20" height="20"><use href="assets/icons.svg#magnify"></use></svg
+          ><svg class="icon" aria-hidden="true" width="20" height="20"><use href="assets/icons.svg#fit"></use></svg>
+        </button>
+        <button aria-label="关闭">
+          <svg aria-hidden="true" class="icon" width="23" height="23"><use href="assets/icons.svg#close"></use></svg>
+        </button>
+      </form>
+      <div class="pan" tabindex="0"><img alt="" draggable="false" /></div>
+    </dialog>
+    <dialog class="cinema" aria-labelledby="film-title">
+      <div class="cinema-top">
+        <h2 id="film-title" tabindex="-1" autofocus>用 SelfMe 给连锁门店系统开发跨店退货功能</h2>
+        <form method="dialog">
+          <button aria-label="关闭演示">
+            <svg aria-hidden="true" class="icon" width="20" height="20"><use href="assets/icons.svg#close"></use></svg>
+          </button>
+        </form>
+      </div>
+      <div class="film-stage">
+        <video controls playsinline preload="none" aria-labelledby="film-title">
+          <source src="assets/landing/tour-zh.mp4" type="video/mp4" />
+          <source src="assets/landing/tour-zh.webm" type="video/webm" />
+          <track kind="captions" src="assets/landing/tour-zh.vtt" srclang="zh-Hans" label="简体中文" default />
+        </video>
+        <div class="film-caption" aria-hidden="true" hidden></div>
+        <div class="film-controls" role="group" aria-label="播放控制" hidden>
+          <button type="button" class="film-toggle" aria-label="播放" data-pause="暂停" data-replay="重播">
+            <svg aria-hidden="true" class="icon" width="22" height="22"><use href="assets/icons.svg#media-play"></use></svg>
+          </button>
+          <span class="film-clock" aria-hidden="true">
+            <span class="elapsed">0:00</span>
+            <span>/</span>
+            <span class="duration">0:48</span>
+          </span>
+          <div class="film-timeline">
+            <input class="film-seek" type="range" min="0" max="48" step="0.1" value="0" aria-label="播放进度" />
+            <span class="film-time-tip" aria-hidden="true" hidden></span>
+          </div>
+          <div class="film-sound">
+            <button type="button" class="film-mute" aria-label="静音" data-unmute="取消静音">
+              <svg aria-hidden="true" class="icon" width="20" height="20"><use href="assets/icons.svg#sound"></use></svg>
+            </button>
+            <input class="film-volume" type="range" min="0" max="100" value="100" aria-label="音量" />
+          </div>
+          <button
+            type="button"
+            class="film-subtitles"
+            aria-label="字幕"
+            aria-pressed="true"
+            data-show="开启字幕"
+            data-hide="关闭字幕"
+          >
+            <svg aria-hidden="true" class="icon" width="21" height="21"><use href="assets/icons.svg#subtitles"></use></svg>
+          </button>
+          <button type="button" class="film-fullscreen" aria-label="进入全屏" data-exit="退出全屏">
+            <svg aria-hidden="true" class="icon" width="21" height="21"><use href="assets/icons.svg#expand"></use></svg>
+          </button>
+        </div>
+        <div class="film-fallback" hidden>
+          <a href="assets/landing/workspace-zh.webp" aria-label="查看连锁门店系统的项目大纲">
+            <img width="2560" height="1484" alt="连锁门店系统的项目大纲和收银台退货代码" />
+          </a>
+          <div>
+            <p role="status">视频暂时无法播放</p>
+            <button class="film-retry" type="button">
+              <svg class="icon" aria-hidden="true" width="16" height="16">
+                <use href="assets/icons.svg#media-replay"></use>
+              </svg>
+              重试
+            </button>
+          </div>
+        </div>
+      </div>
+    </dialog>
+  </body>
+</html>
