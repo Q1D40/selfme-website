@@ -49,4 +49,6 @@ Pause before taking over. If SelfMe is waiting for you to finish, finish your ac
 
 ## The pointer moved but the screen did not change {#errors}
 
+On macOS, SelfMe tries to restore hidden windows when you allow it to open and control an app. If it still cannot find the window, bring it to the front before continuing. After two unsuccessful focus checks, SelfMe pauses. Select the intended field in the target window, then resume the task in the chat.
+
 Check for overlays, dialogs or layout changes. Ask for a fresh observation and have the tool report the current state before retrying a missing step. For submissions, messages, deletions or payments, check the target application’s records first to avoid duplicates.
