@@ -2,7 +2,7 @@
 
 [English](#english) · [官网](https://selfme.ai/) · [应用仓库](https://github.com/Q1D40/selfme) · [贡献指南](./CONTRIBUTING.md) · [安全反馈](./SECURITY.md) · [更新记录](./CHANGELOG.md)
 
-这里维护 SelfMe 的中英文首页、产品演示、下载入口和[使用文档](./docs/pages/docs/index.md)。桌面应用的代码、问题和发行附件由[应用仓库](https://github.com/Q1D40/selfme)维护。
+这里维护 SelfMe 的中英文首页、产品演示、下载入口和[使用文档](https://selfme.ai/docs/)。桌面应用的代码、问题和发行附件由[应用仓库](https://github.com/Q1D40/selfme)维护。
 
 ## 本地预览
 
@@ -53,9 +53,9 @@ npm run preview
 
 ## English
 
-[Website](https://selfme.ai/) · [Desktop app](https://github.com/Q1D40/selfme) · [Contribute](./CONTRIBUTING.md#english) · [Security](./SECURITY.md#english) · [Changelog](./CHANGELOG.md)
+[Website](https://selfme.ai/en/) · [Desktop app](https://github.com/Q1D40/selfme) · [Contribute](./CONTRIBUTING.md#english) · [Security](./SECURITY.md#english) · [Changelog](./CHANGELOG.md)
 
-This repository maintains the SelfMe homepages, product tour, download links and [documentation](./docs/pages/en/docs/index.md) in English and Simplified Chinese. The [desktop repository](https://github.com/Q1D40/selfme) hosts the application code, desktop issues and installers.
+This repository maintains the SelfMe homepages, product tour, download links and [documentation](https://selfme.ai/en/docs/) in English and Simplified Chinese. The [desktop repository](https://github.com/Q1D40/selfme) hosts the application code, desktop issues and installers.
 
 ### Preview and test
 
