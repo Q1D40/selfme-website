@@ -19,6 +19,8 @@ Go to **Settings → Computer Use → Check permission**. This checks operating 
 
 A tool with native computer control may show its own prompts and pointer. Check the tool, target and access requested this time. [Conversation permissions](./approvals.md) also apply.
 
+Return to SelfMe after granting access and allow a few seconds for the status to refresh. If macOS asks you to quit and reopen the app, save your work first.
+
 If macOS shows access as enabled but SelfMe still asks for permission, check which copy of the app is running. Select **Request again** to reset just that permission for this app and request access again. An ordinary check leaves your permissions intact. If macOS declines the reset, select **Open System Settings**, remove this app from the affected list, then return and select **Request access**.
 
 SelfMe cannot control its own windows through Computer Use. If you see a protected target message, complete the step yourself or choose another app.
@@ -41,7 +43,9 @@ For external submissions, deletion, purchases or overwrites, ask the tool to sto
 
 Some actions can run independently in the target window. If you see **This step needs the foreground**, the task will share desktop input. Select **Allow foreground input** when ready to yield control. Avoid changing focus, typing or resizing the window during that step.
 
-Pause before taking over. If SelfMe is waiting for you to finish, complete your action and check the target again before resuming. After **End control**, check whether the chat task still has other work. To stop the entire task, see [ending a task](./tasks.md#pause).
+Ask SelfMe to hover over a target for up to ten minutes. A countdown shows the remaining time. Moving the pointer away, switching windows or locking the screen interrupts the hover. Expand the activity to see the verified duration.
+
+Pause before taking over. If SelfMe is waiting for you to finish, finish your action and resume. SelfMe checks the original window and observes it again before acting. If the window has changed, select it again. After **End control**, check whether the chat task still has other work. To stop the entire task, see [ending a task](./tasks.md#pause).
 
 ## The pointer moved but the screen did not change {#errors}
 

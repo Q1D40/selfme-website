@@ -1,5 +1,5 @@
 // Only the publisher contacts GitHub. Visitors get a static, validated download list.
-import { createHash } from 'node:crypto'
+import { createHash, createPublicKey, verify } from 'node:crypto'
 import { readFile, rename, writeFile, rm } from 'node:fs/promises'
 import { fileURLToPath } from 'node:url'
 import { resolve } from 'node:path'
@@ -106,6 +106,27 @@ export function downloadConfig(index, release, minimum) {
   return { repository, platforms }
 }
 
+// Verify the exact desktop signing format before changing either the website
+// downloads or the update feed. Older tags did not declare an update key.
+function checkUpdateProof(encoded, version, assets, body) {
+  if (encoded === undefined && !body?.includes('selfme-update-v1:')) return
+  const header = /^<!-- selfme-update-v1:([A-Za-z0-9+/]{86}==) -->\r?\n/.exec(body || '')
+  if (!header || typeof encoded !== 'string') throw Error('Missing desktop update signature or key.')
+  const key = createPublicKey({ key: Buffer.from(encoded, 'base64'), type: 'spki', format: 'der' })
+  if (key.asymmetricKeyType !== 'ed25519' || key.export({ type: 'spki', format: 'der' }).toString('base64') !== encoded)
+    throw Error('Invalid desktop update key.')
+  const files = targets.map(([, , system, arch, , ext]) => {
+    const name = ['SelfMe', version, system, arch].join('-') + '.' + ext
+    const file = assets.find((asset) => asset.name === name)
+    if (!file || file.size > 2 ** 31) throw Error('Invalid desktop update file.')
+    return [name, file.size, file.digest.slice(7)]
+  })
+  const notes = body.slice(header[0].length).replace(/\r\n?/g, '\n').trim()
+  const payload = Buffer.from(JSON.stringify(['selfme-update-v1', slug.toLowerCase(), version, files, notes]))
+  if (!verify(null, payload, key, Buffer.from(header[1], 'base64')))
+    throw Error('Invalid desktop update signature.')
+}
+
 export async function readJSON(url, { get = fetch, wait = delay, optional = false, apiToken } = {}) {
   const api = new URL(url).origin === 'https://api.github.com'
   for (let attempt = 0; ; attempt++) {
@@ -167,6 +188,7 @@ export async function latestPublication(client = {}, local = undefined) {
   const assets = release.assets.map(({ name, state, size, digest, browser_download_url }) =>
     ({ name, state, size, digest, browser_download_url })
   ).sort((a, b) => a.name < b.name ? -1 : a.name > b.name ? 1 : 0)
+  checkUpdateProof(metadata.updateKey, version, assets, body)
   return { config, update: { tag_name, draft, prerelease, published_at, body, assets } }
 }
 

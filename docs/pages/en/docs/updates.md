@@ -8,18 +8,28 @@ SelfMe has its own desktop release. Each AI tool has a separate installed versio
 
 ## Check and install a desktop update {#desktop}
 
-Official builds check selfme.ai for updates at launch. If the check fails, SelfMe quietly retries once. You can also go to **Settings → Software updates** to see your installed version and select **Check for updates**.
+Open **Settings → Software updates** to see your current version. The official app checks selfme.ai at launch and retries once in the background if the check fails. Select **Check for updates** to check now.
 
-<GuideShot image="updates" alt="When an update is available, Download update appears at the top right, with Release notes below. Version numbers are illustrative." width="1560" height="668" />
+<GuideShot image="updates" alt="The update card shows Download update, Release notes and an optional automatic download setting. Versions are illustrative." width="1560" height="818" />
 
-1. Select **Release notes** to see what changed. Choose **Download update** to get the installer for your operating system and the architecture of your installed app. You can cancel or retry the download in your browser.
-2. Keep working while the installer downloads. Before installing, save your work, finish or pause active tasks, [export a backup](./backup.md#export) if needed, then quit SelfMe completely.
-3. On macOS, open the DMG and drag SelfMe to its existing location. Confirm the replacement. On Windows, run the EXE installer. Keep your existing user data folder.
-4. Reopen SelfMe and check the version, recent conversations and project files. If the system asks for screen recording, accessibility or microphone access again, verify the app's origin before granting access.
+### Update in SelfMe {#in-app}
 
-Select **Retry** if a manual check fails. If you still cannot check, download or install the update, select **View releases on GitHub** to find the installer. Once the browser takes over the download, check its download list for progress and errors.
+Official builds from 0.1.2 onward can install subsequent releases in the app.
 
-If there is no matching installer, keep the current version and check [GitHub Releases](https://github.com/Q1D40/selfme/releases) against your [system and architecture](./install.md#choose). If you run from source, update your checkout and dependencies and rebuild.
+1. Select **Release notes** for changes relevant to your system. The link at the bottom opens the full release on GitHub.
+2. Select **Download update**. Keep working, cancel or retry while the file downloads. SelfMe verifies the file. If you quit first, the app can reuse the verified download when it finds the same release at the next check.
+3. Finish or pause ongoing tasks, then select **Restart to update**. Choose **Later** to stay on your current version. You can also [export a backup](./backup.md#export) before installing.
+4. After SelfMe reopens, check the version, projects and recent conversations. If the OS asks for permissions again, verify the app’s origin before granting access.
+
+**Download updates automatically** is off by default. Turning it on allows background downloads. You still choose when to install.
+
+### Install from a browser {#manual}
+
+Versions 0.1.0 and 0.1.1 download the installer in your browser. Install a version with in-app updates manually once. Development builds also use browser downloads and have a separate data directory.
+
+Quit SelfMe completely. On Mac, open the DMG and replace SelfMe in its original location. On Windows, run the EXE. Keep the existing data directory. You can leave the old version installed until it is replaced.
+
+If a check, download or installation fails, retry or get the installer for your [system and architecture](./install.md#choose) from [GitHub Releases](https://github.com/Q1D40/selfme/releases). If verification fails, keep your current version and avoid running the suspect file. For a source build, update your checkout and dependencies and rebuild.
 
 ## Update a local tool {#tools}
 

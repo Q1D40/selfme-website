@@ -4,6 +4,13 @@
 
 This log tracks website changes. See [GitHub Releases](https://github.com/Q1D40/selfme/releases) for desktop versions and downloads.
 
+## 2026-12-17
+
+### 桌面更新与电脑操作 · Desktop updates and Computer Use
+
+- 官网同步新版时核验发布签名与安装包摘要。中英文手册补充了应用内更新、升级旧版、权限复查和定时悬停。
+- The website verifies the update signature and installer digests for signed releases. Both guides now cover in-app updates, upgrades from older versions, permission checks and timed hovers.
+
 ## 2026-12-16
 
 ### 版本同步与使用手册 · Release sync and documentation

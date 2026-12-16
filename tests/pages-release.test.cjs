@@ -1,6 +1,6 @@
 const assert = require('node:assert/strict')
 const test = require('node:test')
-const { createHash } = require('node:crypto')
+const { createHash, generateKeyPairSync, sign } = require('node:crypto')
 const { mkdtemp, mkdir, readFile, rm, writeFile } = require('node:fs/promises')
 const { tmpdir } = require('node:os')
 const { join } = require('node:path')
@@ -66,6 +66,7 @@ function server(opts = {}) {
       if (url === tag + 'release.json')
         return Response.json({
           repository: opts.repo ?? repo,
+          updateKey: opts.updateKey,
           minimumSystem: opts.minimum ?? { macos: '14.0', windows: '11' }
         })
       if (url === 'https://api.github.com/repos/Q1D40/selfme-website/git/ref/heads/main')
@@ -242,4 +243,23 @@ test('构建中变更时放弃本次部署，两种语言使用同一份可缓�
     assert.ok(
       (await readFile(join(out, file), 'utf8')).includes('scripts/release.js?v=' + next.receipt.fingerprint)
     )
+})
+
+test('带公钥的发行版须验证双语说明和四份安装包，原样向应用提供签名', async () => {
+  const { latestPublication } = await sync
+  const { publicKey, privateKey } = generateKeyPairSync('ed25519')
+  const updateKey = publicKey.export({ type: 'spki', format: 'der' }).toString('base64')
+  const release = stable()
+  const files = release.assets.toReversed().slice(0, 4).map(({ name, size, digest }) => [name, size, digest.slice(7)])
+  const notes = '## 简体中文\n\n下载更新。\n\n## English\n\nDownload updates.'
+  const payload = Buffer.from(JSON.stringify(['selfme-update-v1', 'q1d40/selfme', release.tag_name.slice(1), files, notes]))
+  const signature = sign(null, payload, privateKey).toString('base64')
+  const load = (value) => latestPublication(server({ release: value, updateKey }))
+  await assert.rejects(load(release), /signature/)
+  release.body = ('<!-- selfme-update-v1:' + signature + ' -->\n\n' + notes + '\n').replaceAll('\n', '\r\n')
+  assert.equal((await load(release)).update.body, release.body)
+  await assert.rejects(load({ ...release, body: release.body + 'edited' }), /signature/)
+  await assert.rejects(latestPublication(server({ release })), /key/)
+  release.assets[1].size++
+  await assert.rejects(load(release), /signature/)
 })
