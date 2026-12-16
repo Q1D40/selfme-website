@@ -106,8 +106,8 @@ export function downloadConfig(index, release, minimum) {
   return { repository, platforms }
 }
 
-export async function readJSON(url, { get = fetch, wait = delay, optional = false } = {}) {
-  const host = new URL(url).hostname
+export async function readJSON(url, { get = fetch, wait = delay, optional = false, apiToken } = {}) {
+  const api = new URL(url).origin === 'https://api.github.com'
   for (let attempt = 0; ; attempt++) {
     let response
     try {
@@ -115,7 +115,8 @@ export async function readJSON(url, { get = fetch, wait = delay, optional = fals
         redirect: 'error',
         signal: AbortSignal.timeout(15000),
         headers: {
-          Accept: host === 'api.github.com' ? 'application/vnd.github+json' : '*/*',
+          Accept: api ? 'application/vnd.github+json' : '*/*',
+          ...(api && apiToken ? { Authorization: 'Bearer ' + apiToken } : {}),
           'Cache-Control': 'no-cache'
         }
       })

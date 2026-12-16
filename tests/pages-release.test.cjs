@@ -53,7 +53,8 @@ function server(opts = {}) {
     wait: async (ms) => waits.push(ms),
     get: async (url, init) => {
       assert.equal(init.redirect, 'error')
-      assert.equal(init.headers.Authorization, undefined)
+      const isApi = new URL(url).origin === 'https://api.github.com'
+      assert.equal(init.headers.Authorization, isApi && opts.expectedToken ? 'Bearer ' + opts.expectedToken : undefined)
       seen.push(url)
       if (url === api + '/latest') {
         if (seen.filter((u) => u === url).length <= opts.failures) return new Response(null, { status: 503 })
@@ -77,6 +78,16 @@ function server(opts = {}) {
     }
   }
 }
+
+test('发布任务只向 GitHub API 发送临时凭据，官网、标签文件与发布记录不含凭据', async () => {
+  const { plan } = await pages
+  const apiToken = 'fixture-temporary-token'
+  const client = server({ expectedToken: apiToken })
+  const candidate = await plan(revision, true, { ...client, apiToken })
+  assert.ok(client.seen.some((url) => url.startsWith('https://selfme.ai/')))
+  assert.ok(client.seen.some((url) => url.startsWith('https://raw.githubusercontent.com/')))
+  assert.equal(JSON.stringify(candidate).includes(apiToken), false)
+})
 
 test('首次迁移须显式确认，草稿或预发行版不开放下载，访问失败不能当作未发布', async () => {
   const { plan } = await pages

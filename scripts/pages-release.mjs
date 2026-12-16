@@ -69,7 +69,9 @@ export async function stage(out, candidate, expected) {
 
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   const { GITHUB_SHA, GITHUB_OUTPUT, INITIALIZE, EXPECTED_RELEASE } = process.env
-  const candidate = await plan(GITHUB_SHA, INITIALIZE === 'true')
+  const candidate = await plan(GITHUB_SHA, INITIALIZE === 'true', {
+    apiToken: process.env.PAGES_RELEASE_TOKEN
+  })
   if (process.argv[2] === 'plan') {
     if (candidate) await appendFile(GITHUB_OUTPUT, 'fingerprint=' + candidate.deploymentKey + '\n')
     await appendFile(GITHUB_OUTPUT, 'deploy=' + Boolean(candidate) + '\n')
