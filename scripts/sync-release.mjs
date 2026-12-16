@@ -135,13 +135,19 @@ export async function readJSON(url, { get = fetch, wait = delay, optional = fals
 }
 
 export async function latestConfig(client = {}, local = undefined) {
+  return (await latestPublication(client, local)).config
+}
+
+// One verified release supplies both the download buttons and the desktop
+// checker. Do not mirror unrelated GitHub fields (authors, uploader, etc.).
+export async function latestPublication(client = {}, local = undefined) {
   const release = await readJSON(releases + '/latest', { ...client, optional: true })
   if (release === undefined) {
     // A 404 alone can also mean that the repository is inaccessible.
     const listed = await readJSON(releases + '?per_page=1', client)
     if (local || !Array.isArray(listed) || listed.some((r) => r.prerelease !== true && r.draft !== true))
       throw Error('No confirmed latest stable release.')
-    return { repository, platforms: { macos: { packages: [] }, windows: { packages: [] } } }
+    return { config: { repository, platforms: { macos: { packages: [] }, windows: { packages: [] } } }, update: null }
   }
   const version = stableVersion(release)
   const root = 'https://raw.githubusercontent.com/' + slug + '/refs/tags/v' + version + '/'
@@ -153,7 +159,14 @@ export async function latestConfig(client = {}, local = undefined) {
     throw Error('The tagged desktop sources do not match the published release.')
   if (local?.minimum && ['macos', 'windows'].some((os) => metadata.minimumSystem?.[os] !== local.minimum[os]))
     throw Error('Local minimum versions differ from the release tag.')
-  return downloadConfig(local?.index, release, metadata.minimumSystem)
+  const config = downloadConfig(local?.index, release, metadata.minimumSystem)
+  const { tag_name, draft, prerelease, published_at, body = null } = release
+  if (body !== null && (typeof body !== 'string' || body.length > 120000))
+    throw Error('Invalid desktop release notes.')
+  const assets = release.assets.map(({ name, state, size, digest, browser_download_url }) =>
+    ({ name, state, size, digest, browser_download_url })
+  ).sort((a, b) => a.name < b.name ? -1 : a.name > b.name ? 1 : 0)
+  return { config, update: { tag_name, draft, prerelease, published_at, body, assets } }
 }
 
 export function releaseScript(config) {

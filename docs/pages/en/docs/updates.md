@@ -8,7 +8,7 @@ SelfMe has its own desktop release. Each AI tool has a separate installed versio
 
 ## Check and install a desktop update {#desktop}
 
-Builds downloaded from the website or GitHub check for updates on launch. You can also go to **Settings → Software updates** to see your installed version and select **Check for updates**.
+Official builds check selfme.ai for updates at launch. If the check fails, SelfMe quietly retries once. You can also go to **Settings → Software updates** to see your installed version and select **Check for updates**.
 
 <GuideShot image="updates" alt="When an update is available, Download update appears at the top right, with Release notes below. Version numbers are illustrative." width="1560" height="668" />
 
@@ -16,6 +16,8 @@ Builds downloaded from the website or GitHub check for updates on launch. You ca
 2. Keep working while the installer downloads. Before installing, save your work, finish or pause active tasks, [export a backup](./backup.md#export) if needed, then quit SelfMe completely.
 3. On macOS, open the DMG and drag SelfMe to its existing location. Confirm the replacement. On Windows, run the EXE installer. Keep your existing user data folder.
 4. Reopen SelfMe and check the version, recent conversations and project files. If the system asks for screen recording, accessibility or microphone access again, verify the app's origin before granting access.
+
+Select **Retry** if a manual check fails. If you still cannot check, download or install the update, select **View releases on GitHub** to find the installer. Once the browser takes over the download, check its download list for progress and errors.
 
 If there is no matching installer, keep the current version and check [GitHub Releases](https://github.com/Q1D40/selfme/releases) against your [system and architecture](./install.md#choose). If you run from source, update your checkout and dependencies and rebuild.
 

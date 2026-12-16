@@ -3,18 +3,18 @@
 import { appendFile, readFile, writeFile } from 'node:fs/promises'
 import { join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { hash, latestConfig, readJSON, releaseScript, versionParts } from './sync-release.mjs'
+import { hash, latestPublication, readJSON, releaseScript, versionParts } from './sync-release.mjs'
 
 const site = 'https://selfme.ai/'
 const main = 'https://api.github.com/repos/Q1D40/selfme-website/git/ref/heads/main'
 const revisionPattern = /^[a-f0-9]{40}$/
 
-export function publication(config, revision, previous, initialize = false) {
+export function publication(config, revision, previous, initialize = false, update = null) {
   if (!revisionPattern.test(revision)) throw Error('Invalid website revision.')
   const version = config.platforms.macos.version ?? null
   const script = releaseScript(config)
   const fingerprint = hash(JSON.stringify(config))
-  const receipt = { revision, version, fingerprint }
+  const receipt = { revision, version, fingerprint, update }
   if (previous === undefined) {
     if (!initialize) throw Error('No published site receipt. Only the first migration may initialize it.')
   } else {
@@ -29,25 +29,27 @@ export function publication(config, revision, previous, initialize = false) {
     }
     if (previous.version === version) {
       if (previous.fingerprint !== fingerprint) throw Error('Release data changed without a version bump.')
-      if (previous.revision === revision) return null
+      if (previous.revision === revision && JSON.stringify(previous.update ?? null) === JSON.stringify(update)) return null
     }
   }
-  return { receipt, script }
+  // Keep the asset fingerprint stable for the existing receipt format. The
+  // workflow also binds the exact release notes to the staged deployment.
+  return { receipt, script, deploymentKey: hash(JSON.stringify(receipt)) }
 }
 
 export async function plan(revision, initialize, client = {}) {
   const head = await readJSON(main, client)
   if (head.object?.sha !== revision)
     throw Error('Website main has changed. Run the workflow on the current commit.')
-  const [previous, config] = await Promise.all([
+  const [previous, { config, update }] = await Promise.all([
     readJSON(site + 'release-state.json?check=' + Date.now(), { ...client, optional: true }),
-    latestConfig(client)
+    latestPublication(client)
   ])
-  return publication(config, revision, previous, initialize)
+  return publication(config, revision, previous, initialize, update)
 }
 
 export function checkCandidate(candidate, expected) {
-  if (!candidate || candidate.receipt.fingerprint !== expected)
+  if (!candidate || candidate.deploymentKey !== expected)
     throw Error('Release changed during publication. Run the workflow again on the latest main.')
 }
 
@@ -69,7 +71,7 @@ if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.ur
   const { GITHUB_SHA, GITHUB_OUTPUT, INITIALIZE, EXPECTED_RELEASE } = process.env
   const candidate = await plan(GITHUB_SHA, INITIALIZE === 'true')
   if (process.argv[2] === 'plan') {
-    if (candidate) await appendFile(GITHUB_OUTPUT, 'fingerprint=' + candidate.receipt.fingerprint + '\n')
+    if (candidate) await appendFile(GITHUB_OUTPUT, 'fingerprint=' + candidate.deploymentKey + '\n')
     await appendFile(GITHUB_OUTPUT, 'deploy=' + Boolean(candidate) + '\n')
     console.log(
       candidate ? 'Preparing ' + (candidate.receipt.version || 'the pre-release site') : 'Already published.'

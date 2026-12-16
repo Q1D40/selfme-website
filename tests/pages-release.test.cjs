@@ -204,7 +204,20 @@ test('构建中变更时放弃本次部署，两种语言使用同一份可缓�
   for (const file of ['index.html', 'en/index.html'])
     await writeFile(join(out, file), await readFile(join(__dirname, '..', file)))
   const next = await plan(revision, true, server())
-  const expected = next.receipt.fingerprint
+  const expected = next.deploymentKey
+  const { update } = next.receipt
+  assert.equal(update.tag_name, 'v' + next.receipt.version)
+  assert.equal(update.assets.length, 5)
+  assert.equal(update.assets.filter((a) => a.name === 'SHA256SUMS').length, 1)
+  const legacy = { ...next.receipt }
+  delete legacy.update
+  assert.deepEqual((await plan(revision, false, server({ previous: legacy }))).receipt, next.receipt)
+  const release = { ...stable(), body: '## English\\n\\nNew build', author: { name: 'not-published' } }
+  release.assets[0].uploader = 'not-published'
+  const modified = await plan(revision, false, server({ previous: next.receipt, release }))
+  assert.equal(modified.receipt.update.body, release.body)
+  assert.throws(() => checkCandidate(modified, expected), /changed during/)
+  assert.equal(JSON.stringify(modified.receipt).includes('not-published'), false)
   const later = await plan(revision, true, server({ release: stable('2.0.0') }))
   await assert.rejects(stage(out, later, expected), /changed during/)
   assert.throws(() => checkCandidate(null, expected), /changed during/)

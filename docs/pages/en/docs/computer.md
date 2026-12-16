@@ -12,12 +12,16 @@ Go to **Settings → Computer Use → Check permission**. This checks operating 
 
 | System | What to check |
 | --- | --- |
-| macOS | **Screen recording** captures the window. **Accessibility** supports interaction. Open the relevant system setting, verify the running copy of SelfMe, reopen it if the system requests it, and check again. |
+| macOS | **Screen recording** captures the window. **Accessibility** supports interaction. Select **Request access** for the missing permission and follow the macOS prompts. Save your work before quitting if macOS asks you to reopen SelfMe. |
 | Windows | Check **Window capture** and **Mouse and keyboard**. A locked desktop, protected screen or window running at a different privilege level can still be unavailable. |
 
 <GuideShot image="screen" alt="Both checks are ready on Windows. You still select the window and confirm access for each task." width="1560" height="438" />
 
 A tool with native computer control may show its own prompts and pointer. Check the tool, target and access requested this time. [Conversation permissions](./approvals.md) also apply.
+
+If macOS shows access as enabled but SelfMe still asks for permission, check which copy of the app is running. Select **Request again** to reset just that permission for this app and request access again. An ordinary check leaves your permissions intact. If macOS declines the reset, select **Open System Settings**, remove this app from the affected list, then return and select **Request access**.
+
+SelfMe cannot control its own windows through Computer Use. If you see a protected target message, complete the step yourself or choose another app.
 
 ## Select a window and review access {#try}
 
