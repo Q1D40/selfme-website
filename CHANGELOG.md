@@ -6,6 +6,11 @@ This log tracks website changes. See [GitHub Releases](https://github.com/Q1D40/
 
 ## 2026-12-17
 
+### Mac 电脑操作权限 · Computer Use permissions on Mac
+
+- 更新电脑操作指南，说明如何通过「开启」申请权限，以及系统开关已打开时如何恢复访问。
+- Updated the Computer Use guide to explain how to select Enable and restore access when the system switch is already on.
+
 ### 电脑操作进展 · Computer Use progress
 
 - 补充等待、连续点击与恢复时的核对方式，说明升级后重新授权和浏览器偏好的适用范围。

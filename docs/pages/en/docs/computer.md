@@ -8,24 +8,20 @@ Computer Use lets you inspect a running app or reproduce an interaction in a des
 
 ## Check device permissions {#permission}
 
-Go to **Settings → Computer Use → Check permission**. This checks operating system access. Each task still has a target and a scope to confirm.
-
-On macOS, SelfMe can operate a [separate browser window](./browser.md#takeover) without Screen Recording or Accessibility access. The two permission checks below apply to desktop windows.
+Go to **Settings → Computer Use** to see which system permissions SelfMe has. You still choose the window and confirm the scope of each task.
 
 | System | What to check |
 | --- | --- |
-| macOS | **Screen recording** captures the window. **Accessibility** supports interaction. Select **Request access** for the missing permission and follow the macOS prompts. Save your work before quitting if macOS asks you to reopen SelfMe. |
-| Windows | Check **Window capture** and **Mouse and keyboard**. A locked desktop, protected screen or window running at a different privilege level can still be unavailable. |
+| macOS | **Screen recording** lets SelfMe see a window. **Accessibility** lets it interact with the window. Select **Enable** beside the permission you need and follow the prompts. Leave items marked **Enabled** as they are. |
+| Windows | Select **Check permission** to check **Window capture** and **Mouse and keyboard**. A locked desktop, protected screen or window running at a different privilege level can still be unavailable. |
 
 <GuideShot image="screen" alt="Both checks are ready on Windows. You still select the window and confirm access for each task." width="1560" height="438" />
 
+On a Mac, return to SelfMe and allow a few seconds for the status to refresh. Save your work first if macOS asks you to quit and reopen the app. Using a [separate browser window](./browser.md#takeover) requires neither permission.
+
+**What if access is on in System Settings but SelfMe still shows Enable?** Check which copy of SelfMe is running and select **Enable**. SelfMe checks again. If access still fails, it tries to clear the old entry for just that permission and asks macOS for access. Viewing the status alone leaves permissions intact.
+
 A tool with native computer control may show its own prompts and pointer. Check the tool, target and access requested this time. [Conversation permissions](./approvals.md) also apply.
-
-Return to SelfMe after granting access and allow a few seconds for the status to refresh. If macOS asks you to quit and reopen the app, save your work first.
-
-After an update, a previously granted permission that no longer works may show **Request again** immediately. Leave working permissions as they are.
-
-If macOS shows access as enabled but SelfMe still asks for permission, check which copy of the app is running. Select **Request again** to reset just that permission for this app and request access again. An ordinary check leaves your permissions intact. If macOS declines the reset, select **Open System Settings**, remove this app from the affected list, then return and select **Request access**.
 
 SelfMe cannot control its own windows through Computer Use. If you see a protected target message, complete the step yourself or choose another app.
 
