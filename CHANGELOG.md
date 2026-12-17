@@ -6,6 +6,11 @@ This log tracks website changes. See [GitHub Releases](https://github.com/Q1D40/
 
 ## 2026-12-17
 
+### 继续操作 · Resuming browser tasks
+
+- 说明独立窗口的权限范围、点击输入框对不同操作的影响，以及如何从原对话继续或结束任务。
+- The guides explain access for separate windows, how focusing a field affects hovers and repeated clicks, and how to resume or end a task from the conversation.
+
 ### 浏览器窗口选择与接管 · Browser windows and taking over
 
 - 中英文手册说明了如何选择独立窗口或已打开的窗口，以及移动鼠标、点击控件和输入文字对持续悬停和连续点击的影响。

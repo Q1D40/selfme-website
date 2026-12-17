@@ -10,6 +10,8 @@ Computer Use lets you inspect a running app or reproduce an interaction in a des
 
 Go to **Settings → Computer Use → Check permission**. This checks operating system access. Each task still has a target and a scope to confirm.
 
+On macOS, SelfMe can operate a [separate browser window](./browser.md#takeover) without Screen Recording or Accessibility access. The two permission checks below apply to desktop windows.
+
 | System | What to check |
 | --- | --- |
 | macOS | **Screen recording** captures the window. **Accessibility** supports interaction. Select **Request access** for the missing permission and follow the macOS prompts. Save your work before quitting if macOS asks you to reopen SelfMe. |

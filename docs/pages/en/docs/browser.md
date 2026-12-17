@@ -37,9 +37,11 @@ Ask for a visible demonstration to follow actions in a dedicated task window. Th
 
 To check a hover effect, specify the target and duration. For example, “Hover over Help for two minutes without clicking.” A single hover can last up to 10 minutes. Expand the activity to see the verified duration.
 
-Moving your mouse or clicking empty space usually leaves the task running. If the page pointer leaves the target, SelfMe checks the original control and position before returning the pointer and restarting the full timer. It stops if the page navigates or the control is replaced or covered. During a timed hover or repeated clicks, automation pauses when SelfMe detects you using a control or typing on the page.
+During a timed hover, you can click a text field to focus it. If you do not type, SelfMe leaves the caret there and checks the hover target again. If the page pointer left the target, the full timer restarts. A covered or replaced control stops the hover.
 
-Take over a SelfMe-managed window to sign in or make a selection. Automatic input and observation pause during handoff. Return to the chat and indicate when to continue and which step is allowed. The tool reads the page again. Simply opening a link leaves your regular browser under your control.
+Typing, pasting, dragging or pressing a button in the task window pauses automation. During repeated clicks, even focusing a text field pauses the sequence to protect your input. Moving the mouse or clicking empty space usually lets the task continue.
+
+When you take over the window, SelfMe stops reading the page and sending input. Back in the same conversation, choose **Resume** to have SelfMe check the page again, or tell it what to do next. It can use the recorded click count to avoid repeating completed actions. Choose **End task** to stop. These controls apply to SelfMe’s dedicated window. An AI tool using its own browser may handle interruptions differently.
 
 ## A local page will not open {#service}
 
