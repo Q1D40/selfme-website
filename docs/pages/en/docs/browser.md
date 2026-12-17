@@ -35,7 +35,9 @@ For a login, verify the domain and identify the window first. Complete authentic
 
 Ask for a visible demonstration to follow actions in a dedicated task window. The SelfMe pointer shows movement and clicks. Background checks usually leave activity records only. When the selected tool uses its own browser, its windows and pointer can differ.
 
-To check a hover effect, specify the target and duration. For example, “Hover over Help for two minutes without clicking.” On a SelfMe-managed page, a single hover can last up to 10 minutes. Expand the activity to see the verified duration. The timer stops if the target moves away from the pointer, the page changes or you take over.
+To check a hover effect, specify the target and duration. For example, “Hover over Help for two minutes without clicking.” A single hover can last up to 10 minutes. Expand the activity to see the verified duration.
+
+Moving your mouse or clicking empty space usually leaves the task running. If the page pointer leaves the target, SelfMe checks the original control and position before returning the pointer and restarting the full timer. It stops if the page navigates or the control is replaced or covered. During a timed hover or repeated clicks, automation pauses when SelfMe detects you using a control or typing on the page.
 
 Take over a SelfMe-managed window to sign in or make a selection. Automatic input and observation pause during handoff. Return to the chat and indicate when to continue and which step is allowed. The tool reads the page again. Simply opening a link leaves your regular browser under your control.
 

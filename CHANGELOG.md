@@ -6,6 +6,11 @@ This log tracks website changes. See [GitHub Releases](https://github.com/Q1D40/
 
 ## 2026-12-17
 
+### 浏览器窗口选择与接管 · Browser windows and taking over
+
+- 中英文手册说明了如何选择独立窗口或已打开的窗口，以及移动鼠标、点击控件和输入文字对持续悬停和连续点击的影响。
+- Both guides explain when to use a separate or existing browser window and how moving the pointer, clicking a control or typing affects timed hovers and repeated clicks.
+
 ### 桌面更新与电脑操作 · Desktop updates and Computer Use
 
 - 官网同步新版时核验发布签名与安装包摘要。中英文手册补充了应用内更新、升级旧版、权限复查和定时悬停。

@@ -29,6 +29,11 @@ SelfMe cannot control its own windows through Computer Use. If you see a protect
 
 Use `+` in the composer to select Computer Use, or describe the target app and task. Before opening or quitting an app, check its identity, window title and unsaved work. Narrow down windows with similar names and hide sensitive information.
 
+For Chrome or Edge, you may see two options if SelfMe can open a separate window in the same browser.
+
+- **Use a separate window** for a new page or a visible demonstration. The page pointer leaves your mouse in place. The window has no access to the tabs or sign-ins in your everyday browser.
+- **Control selected window** to use a page you already have open or a site you are signed in to. Check the window title first. The AI tool can see that window’s contents. If you specified a particular window, SelfMe checks that window directly.
+
 1. **View** · Check the selected window before allowing viewing. Its contents can be shared with the tool for this task. Ask it to describe the current view and confirm it has the correct version and window.
 
 <GuideShot image="window" alt="The request names the target app. Calculator is the selected window in this illustration." width="1396" height="298" />
@@ -43,7 +48,9 @@ For external submissions, deletion, purchases or overwrites, ask the tool to sto
 
 Some actions can run independently in the target window. If you see **This step needs the foreground**, the task will share desktop input. Select **Allow foreground input** when ready to yield control. Avoid changing focus, typing or resizing the window during that step.
 
-Ask SelfMe to hover over a target for up to ten minutes. A countdown shows the remaining time. Moving the pointer away, switching windows or locking the screen interrupts the hover. Expand the activity to see the verified duration.
+A countdown shows the remaining hover time, up to 10 minutes. If the system pointer leaves the target or the window loses focus, SelfMe waits up to 15 seconds. Return to the same window and move back over the target to restart the countdown. SelfMe never pulls your mouse back. If the wait expires, the screen locks or the target can no longer be verified, the operation pauses.
+
+During a timed hover or repeated clicks, SelfMe yields when it detects that you are using a control or typing in the target window. Select **Pause** to interrupt immediately. The [page pointer](./browser.md#takeover) works a little differently.
 
 Pause before taking over. If SelfMe is waiting for you to finish, finish your action and resume. SelfMe checks the original window and observes it again before acting. If the window has changed, select it again. After **End control**, check whether the chat task still has other work. To stop the entire task, see [ending a task](./tasks.md#pause).
 
