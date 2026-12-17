@@ -15,7 +15,7 @@ Opening a result, looking something up and watching an interaction can involve d
 | Check a public source | Send a URL and a question | Work can happen in the background with no visible pointer. |
 | Watch an interaction | Ask for a visible browser window and a demonstration | SelfMe-managed automation uses separate browsing data and may need your help to sign in. |
 
-In **Settings → Browser → Preferred browser**, choose Auto or a detected browser. A CLI may also use its own browser capabilities. Check the action record to see which route it used.
+In **Settings → Browser → Preferred browser**, choose Auto or a detected browser. SelfMe passes your browser preference to the tool. Naming a browser in the chat takes priority. Access to an existing window still requires confirmation. A CLI may also use its own browser capabilities. Check the action record to see which route it used.
 
 <GuideShot image="browser-list" alt="Check the browser preference list. The available browsers depend on this computer." width="1428" height="404" />
 

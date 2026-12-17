@@ -6,6 +6,11 @@ This log tracks website changes. See [GitHub Releases](https://github.com/Q1D40/
 
 ## 2026-12-17
 
+### 电脑操作进展 · Computer Use progress
+
+- 补充等待、连续点击与恢复时的核对方式，说明升级后重新授权和浏览器偏好的适用范围。
+- The guides cover waiting, click counts, checking results after a pause, browser preferences and requesting access again after an update.
+
 ### 继续操作 · Resuming browser tasks
 
 - 说明独立窗口的权限范围、点击输入框对不同操作的影响，以及如何从原对话继续或结束任务。

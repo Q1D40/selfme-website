@@ -23,6 +23,8 @@ A tool with native computer control may show its own prompts and pointer. Check 
 
 Return to SelfMe after granting access and allow a few seconds for the status to refresh. If macOS asks you to quit and reopen the app, save your work first.
 
+After an update, a previously granted permission that no longer works may show **Request again** immediately. Leave working permissions as they are.
+
 If macOS shows access as enabled but SelfMe still asks for permission, check which copy of the app is running. Select **Request again** to reset just that permission for this app and request access again. An ordinary check leaves your permissions intact. If macOS declines the reset, select **Open System Settings**, remove this app from the affected list, then return and select **Request access**.
 
 SelfMe cannot control its own windows through Computer Use. If you see a protected target message, complete the step yourself or choose another app.
@@ -55,6 +57,12 @@ A countdown shows the remaining hover time, up to 10 minutes. If the system poin
 During a timed hover or repeated clicks, SelfMe yields when it detects that you are using a control or typing in the target window. Select **Pause** to interrupt immediately. The [page pointer](./browser.md#takeover) works a little differently.
 
 Pause before taking over. If SelfMe is waiting for you to finish, finish your action and resume. SelfMe checks the original window and observes it again before acting. If the window has changed, select it again. After **End control**, check whether the chat task still has other work. To stop the entire task, see [ending a task](./tasks.md#pause).
+
+### Why is the window connected but nothing is moving? {#waiting}
+
+**Connected** means SelfMe has access to the selected window. While the tool decides what to do next, the panel shows a waiting status. Longer waits include the tool name and elapsed time. During repeated clicks, the count applies to the current batch. When you resume, the tool receives the confirmed count and needs to check the result in the window.
+
+Some tools show their own pointer. If a native action fails and the follow-up check stops responding, SelfMe requests a pause. Make sure the previous action has stopped before resuming. If the result is uncertain, check for any submissions or sent messages first.
 
 ## The pointer moved but the screen did not change {#errors}
 
