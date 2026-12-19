@@ -4,6 +4,13 @@
 
 This log tracks website changes. See [GitHub Releases](https://github.com/Q1D40/selfme/releases) for desktop versions and downloads.
 
+## 2026-12-20
+
+### 长对话导航与消息操作 · Navigating conversations and working with messages
+
+- 中英文使用手册新增问答预览、消息书签、重新编辑和选段加入讨论清单的操作说明，更新了浅色与深色配图。
+- Both editions of the guide now cover turn previews, bookmarks, editing a message again and saving a passage to the discussion list, with new screenshots in light and dark themes.
+
 ## 2026-12-17
 
 ### Mac 电脑操作权限 · Computer Use permissions on Mac

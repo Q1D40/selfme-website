@@ -16,11 +16,17 @@ Search Content for a phrase. Archive work you might need again. Before deleting 
 
 ## Jump to a message {#locate}
 
-When the transcript is several screens long, hover over the marks on its left edge to preview your messages in order. Select one to jump to that exchange. If a mark covers several messages, choose one from the list. Short chats may have no marks.
+Once a conversation spans about three screens, a column of short marks appears on the left. Each mark represents one message you sent. A mark stands out whenever any part of the question or its reply is on screen, even when a long reply fills the entire window.
 
-<GuideShot image="locate" alt="Hover over a mark on the left to identify your request, then jump to the reply that followed." width="1624" height="544" />
+- **Preview a turn.** Hover over a mark to read the question, the reply and the time you sent the message. If the reply hasn't arrived, the card shows the current status. You can select text on the card without moving the conversation.
+- **Jump to the original.** Scroll over the marks to browse them independently. A small arrow points toward your reading position when it’s out of view. Click a mark to jump to the original message and briefly highlight it.
+- **Save a bookmark.** Click the bookmark at the bottom right of the card. The corresponding mark changes color. Click again to remove it. When the marks extend beyond the visible area and you've saved a bookmark, hover over the navigation and choose **Bookmarks only** at the top. Selecting a mark restores the surrounding messages.
 
-Scrolling up holds your reading position. To follow incoming text again, scroll to the bottom or jump to the latest message. If only the command log scrolls, move the pointer outside the log first.
+<GuideShot image="locate" alt="A question and its reply appear above the time and bookmark button. A green mark identifies the saved message." width="1624" height="476" />
+
+With the navigation focused, use ↑ and ↓ to preview turns, Home or End to reach the first or last one, and Enter to jump. Press → to focus the bookmark button. Esc closes the preview or clears the filter.
+
+Scrolling up holds your reading position. To follow incoming text again, scroll to the bottom or choose **Jump to latest**. If only the command log scrolls, move the pointer outside the log first.
 
 ## Archive and restore {#restore}
 

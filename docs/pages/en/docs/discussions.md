@@ -6,6 +6,8 @@ description: "When something deserves a discussion later, say what to remember a
 
 When something deserves a discussion later, say what to remember and when to act on it. You can do this in ordinary conversation.
 
+If a message already says what you want to remember, select the passage and choose **Add to discussion list**. Choose **Open list** in the confirmation to see the item. **View original message** takes you back to the exact message, including an expert’s reply. Saving a passage leaves running tasks alone and sends no new message.
+
 ## Ask SelfMe to record an item {#record}
 
 > Keep a project question for later. Should search run again when we switch back to a workspace? Hold off on changes.

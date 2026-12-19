@@ -38,11 +38,13 @@ Check the selected object. A file, skill and expert can have similar names. Typi
 
 <GuideShot image="inline" alt="Type a name after @. Check whether a match is a current member or an expert you would be adding." width="1320" height="1094" />
 
-## Quote a reply or preview {#quote}
+## Copy, quote or edit a message again {#quote}
 
-Select text in a reply or a preview that supports selection, then choose **Quote in chat**. Check the quoted range in the draft and add instructions.
+Hover over your message or a reply from SelfMe or an expert to **Copy** it or **Quote in chat**. A long message is quoted from the beginning. To quote a specific passage, select it first. This also works in file previews that support text selection.
 
-<GuideShot image="selection" alt="Select the exact claim in a reply and use the reference action to bring it into the composer." width="1456" height="300" />
+To revise a message you sent, choose **Edit again**. SelfMe appends the text and attachments to your draft and keeps the original in the conversation. Review the draft before sending it.
+
+<GuideShot image="selection" alt="Select the exact claim in a reply and use the reference action to bring it into the composer." width="1456" height="316" />
 
 > Identify the code and tests that support this claim. Flag any missing runtime evidence.
 
