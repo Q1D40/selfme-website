@@ -6,6 +6,11 @@ This log tracks website changes. See [GitHub Releases](https://github.com/Q1D40/
 
 ## 2026-12-20
 
+### 个人记忆 · Personal memory
+
+- 中英文手册新增个人记忆的设置与管理图解，说明它与项目记忆、自动做梦的关系，以及恢复备份后的默认状态。
+- The guide now shows how to set up and manage personal memory, how it works alongside project memory and automatic dreaming, and what happens after a restore.
+
 ### 长对话导航与消息操作 · Navigating conversations and working with messages
 
 - 中英文使用手册新增问答预览、消息书签、重新编辑和选段加入讨论清单的操作说明，更新了浅色与深色配图。

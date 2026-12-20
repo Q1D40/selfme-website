@@ -11,6 +11,7 @@ Keep SelfMe’s records and external project files together when moving computer
 | Data | How to transfer it |
 | --- | --- |
 | Project records, chats, drafts, preferences, app-managed attachments, standalone chat folders and custom capability files | Included in the SelfMe backup. |
+| Personal memory | Entries are restored with personal memory turned off. Review them in **Settings → General → Personal memory** before deciding whether to enable it. |
 | External folders you added to projects | Copy separately and check the destination paths. References, excerpts and results can still appear in the backup. |
 | Links or special files | Check the preview and restore separately if needed. |
 | Local CLIs, tool sign-ins and system permissions | Install, sign in and verify on the destination. |

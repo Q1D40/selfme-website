@@ -27,7 +27,7 @@ export const chapters = [
   ['接续项目', 'Continue a project',
     ['context', '项目背景与上下文', 'Context across chats'],
     ['discussions', '待讨论与跟进', 'Track discussions'],
-    ['memory', '项目记忆与做梦', 'Memory and dreaming'],
+    ['memory', '记忆与做梦', 'Memory and dreaming'],
     ['outline', '项目大纲与出处', 'Outline and evidence'],
     ['improve', '体验、修复与复验', 'Inspect, fix and retest'],
     ['continuous', '持续改进与新建议', 'Continuous improvement'],
