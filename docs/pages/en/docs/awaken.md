@@ -42,33 +42,61 @@ Select the eye above Dream near the bottom of the sidebar. **Opening this panel 
 
 Once all four checks are ready, finish any active dictation or Computer Use session. Select **Start Awaken**. Click the same button to cancel while connecting. Once connected, the main window hides and the Awaken icon appears at the top of the display. You can still reopen SelfMe from the Dock or taskbar.
 
-## Speak, type or ask for directions {#control}
+## Try an on-screen action {#control}
 
-Try opening a test report with no private data. Say “Point out where to export this report. Don’t click yet.” Check the marker, then add “Open the menu and check the available formats. Don’t export yet.” If Awaken asks which item you mean, answer directly.
+Open a page with a table in Chrome, such as an event schedule. When you see **Listening** at the top of the screen, you can ask for several actions in one request and say where to stop.
 
-- **Speak** when you see **Listening**. Add a detail or correct the request as you go. Actions usually run quietly. Answers appear in bubbles. Ask for a readout if you want to hear one.
-- **Type** by clicking the status below the icon. Press Enter or the up arrow button to send. Esc collapses the field. Typing leaves the microphone in its current state.
-- **Mute** by opening the text field and selecting the microphone, or using ⌘D or Ctrl+D inside the field. You can keep typing. Turning the microphone back on uses the previously selected input device.
+> Open print preview and switch to landscape. I want to see if the last column fits. Don’t print yet.
 
-<GuideShot image="awaken-type" alt="Expanded text input with the microphone muted. The arrow submits the request. The close button beside the eye ends the session." width="1280" height="316" />
+Once the preview updates, check **Layout** on the right and the table on the left. In this example, the entire **Studio** column fits on the page.
 
-**Move the icon** horizontally and release to dock it at the left, center or right. On multiple displays, the icon follows the foreground window. Moving the mouse alone won’t change displays. Following pauses while you drag the icon or edit a request. After a full-screen switch, check that the icon is on the intended display.
+<GuideShot image="awaken-preview" alt="Awaken demonstration in Chrome print preview. The pointer is beside Landscape. The square button next to Taking action stops the current task." width="2004" height="1632" />
 
-## Continue from what you see {#continue}
+**Follow up or change course.** Say “Switch back to portrait” to compare the two layouts. You don’t need to describe the page again. You can also change your mind mid-task. Try “Wait, keep it in portrait and just narrow the margins.” To stop immediately, click the square button. Changes already made stay in place.
 
-Try “Turn these two test failures into an investigation task. Show me a draft.” Choose **Insert in chat**. SelfMe appends it to the conversation you started from, preserving existing text and attachments. Review it in the composer before sending. Switching conversations cancels insertion so the draft can’t land in the wrong chat.
+**Ask for directions.** To operate the control yourself, say “Draw a box around the page orientation setting. Don’t click it.” Hover over the annotation and click the **×** in its upper-right corner to clear it.
 
-In other apps, typing and sending are separate actions. For a draft, say “Put this in the message box and leave it unsent.” Check the recipient and text before asking Awaken to send. If delivery is unclear, check the destination before asking again.
+<GuideShot image="awaken-mark" alt="The green outline marks the Layout control. The × appears on hover and clears the outline without changing the Portrait setting." width="768" height="380" />
 
-## Stop an action, take over or end the session {#stop}
+**Questions and replies.** Awaken usually works quietly. Answers appear in a bubble. Say “Read that aloud” for a spoken reply. If Awaken asks which window you mean, answer with its title or a detail you see on screen.
 
-| Goal | What to do |
-| --- | --- |
-| Stop the current action | During a task, select the square stop button beside the status, or press Esc twice within one second outside the Awaken field. The session stays open. Completed actions remain in effect. |
-| Handle a step yourself | When Awaken hands control back to you, audio capture, screen sharing and input pause. Complete the step, follow the resume prompt and check the current screen. Moving the pointer alone doesn’t take over. |
-| Stop sharing and leave | Hover over the icon and select the close button at the upper left. The connection ends and the main window returns. Closing an answer bubble only dismisses the answer. |
+## Type, mute or move the icon {#input}
 
-Locking the screen or putting the computer to sleep ends the session. After three minutes without interaction, the session ends automatically. Select **Stay connected** during the last 30 seconds to keep working. A single session ends just short of an hour. Files already edited, messages sent and drafts inserted into chat remain.
+Click the status below the eye, type a request, then press **Enter** or click the up arrow to send. Press **Esc** to collapse the field.
+
+Opening the text field leaves the microphone in its current state. To mute, click the microphone or press **⌘D** (macOS) or **Ctrl+D** (Windows) while the field has focus. **Screen sharing continues while muted.** Unmuting uses the same input device you selected earlier.
+
+<GuideShot image="awaken-type" alt="The crossed-out microphone indicates that the mic is off. The left chevron collapses the field. The × beside the eye ends Awaken." width="1280" height="316" />
+
+If the icon covers something you need, drag it horizontally and release to dock it at the left, center or right. On multiple displays, it follows the foreground window. Moving the mouse alone won’t change displays. Following pauses while you drag the icon or edit a request. After switching full-screen spaces, check which display has the icon.
+
+## Bring a finding back to chat {#continue}
+
+Suppose you’re developing the schedule page and notice that the portrait layout needs work. Ask Awaken to draft a task for your SelfMe conversation.
+
+> The last column should fit in portrait too. Keep the web layout as it is. Draft a task for SelfMe chat and let me review it.
+
+<GuideShot image="awaken-draft" alt="When Draft ready appears, review the task. Insert in chat adds the text to the composer without sending it." width="1280" height="692" />
+
+- **Insert in chat** appends the text to the conversation selected when you asked for the draft. Existing text and attachments stay in place. Add any files or screenshots you need before sending. Awaken doesn’t attach them automatically.
+- **To discard the draft**, hover over the bubble and click **×**. The draft waits about 45 seconds for a decision. If you switch conversations or the prompt times out, nothing is inserted.
+
+When composing a message in another app, you can say “Type it in the message box and leave it unsent.” Specify the recipient and message when you want it sent. If delivery is unclear, check the destination before asking again.
+
+## Stop a task, take over or end the session {#stop}
+
+| Goal | Action | Result |
+| --- | --- | --- |
+| Stop the current task | Click the square button beside the status, or press **Esc** twice within one second outside the Awaken field. | Further actions stop. The session and screen sharing stay active. You can give another instruction. |
+| Dismiss an answer | Hover over the answer bubble and click **×**. | The answer closes. Awaken stays active. |
+| End Awaken | Hover over the eye and click **×** at the upper left. | Audio capture and screen sharing stop, the connection closes and the main SelfMe window returns. |
+
+**When Awaken asks you to take over**, it pauses the microphone, screen sharing and automated actions. Moving the pointer alone doesn’t trigger a takeover. Once you’ve handled the prompt, choose how to resume.
+
+- **Done, check the result** asks Awaken to look at the screen again and check the task. This option appears only when a recheck is available.
+- **Resume listening** or **Resume typing** restores sharing and waits for a new instruction. You can ask for something else.
+
+Locking the screen or putting the computer to sleep ends the session. After three minutes without interaction, the session ends automatically. Select **Stay connected** during the last 30 seconds to keep working. A single session ends just short of an hour. Ending the session won’t undo edits, recall sent messages or remove drafts you’ve inserted into chat.
 
 ## Adjust speed, shortcuts and preferences {#options}
 

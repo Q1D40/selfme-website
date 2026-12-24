@@ -24,6 +24,12 @@ Screenshots, recordings and social previews in `assets/landing/` show the SelfMe
 
 The tour uses preset Mandarin and English voices from [Qwen3-TTS](https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-CustomVoice), rendered locally with the [MLX community conversion](https://huggingface.co/mlx-community/Qwen3-TTS-12Hz-1.7B-CustomVoice-4bit). The site distributes the recordings only, without the model.
 
+### 觉醒操作示意 · Awaken illustration
+
+`assets/landing/awaken-*` 展示了在本机运行的 [Online 3D Viewer](https://3dviewer.net/) 中旋转和放大音箱模型的过程。模型为本次演示制作。觉醒的状态、眼睛与指针使用 SelfMe 的界面组件，按实际操作编排。
+
+The `assets/landing/awaken-*` clips and stills show a speaker model created for this demonstration, rotated and zoomed in a local instance of [Online 3D Viewer](https://3dviewer.net/). The Awaken controls, eye and pointer use SelfMe’s own components, timed to the recorded gestures.
+
 ### [GitHub](https://brand.github.com/)
 
 首页图标集 `assets/icons.svg` 中的 GitHub 标志和文档页脚的 GitHub 标志 [github.svg](./docs/.vitepress/theme/github.svg) 来自 [Simple Icons](https://simpleicons.org/)（`@iconify-json/simple-icons` 1.2.107）。

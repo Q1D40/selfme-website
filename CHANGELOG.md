@@ -8,10 +8,10 @@ This log tracks website changes. See [GitHub Releases](https://github.com/Q1D40/
 
 ### 觉醒 · Awaken
 
-- 首页以跨店退货验收为例，演示如何把两笔退款从门店系统填入待核对的草稿。演示在网页内播放，不请求设备权限。
-- 中英文手册新增觉醒设置与操作图解，区分听写、电脑操作和觉醒，说明 API 费用、画面共享、跨屏使用、停止和退出。
-- The homepage illustrates moving two refund amounts from a register to a draft test report. The demo plays locally without asking for device access.
-- The guide covers Awaken setup, controls and troubleshooting in both languages. It distinguishes dictation, Computer Use and Awaken, including API charges, screen sharing and how to stop.
+- 首页演示觉醒如何转动三维音箱模型、放大背板并指出 USB-C 接口。演示在网页内播放，不请求设备权限。
+- 中英文手册以浏览器的打印预览为例，介绍如何让觉醒指出控件、调整设置和停止操作，并说明开启条件、API 费用和屏幕共享范围。
+- The homepage shows Awaken rotating a 3D speaker model, zooming in on the back panel and pointing out the USB-C port. The demo plays in the browser without requesting device access.
+- Both editions of the guide use a browser’s print preview to show how to locate controls, change settings and stop an action. They also cover setup, API costs and what appears on the shared screen.
 
 ## 2026-12-20
 

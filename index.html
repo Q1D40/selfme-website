@@ -872,46 +872,34 @@
       <section class="wake wrap" id="awaken" aria-labelledby="awaken-heading">
         <div class="wake-intro">
           <h2 id="awaken-heading">
-            说一句，
+            你开口，
             <br />
-            跨窗口接着做。
+            SelfMe 动手。
           </h2>
           <p>
             <strong class="feature-name">
               <svg class="icon" aria-hidden="true" width="19" height="19"><use href="assets/icons.svg#awaken"></use></svg>
               觉醒 <span class="wake-beta">Beta</span>
             </strong>
-            能看懂当前画面。用语音或文字，让 SelfMe 切换窗口、核对内容、填写表单。中途也能改口。
+            能看懂屏幕，根据你的语音或文字指令切换应用、点击和输入。你可以边看边问，随时改口或叫停。
           </p>
-          <p class="wake-example">“把这两笔退款填进验收记录，先别提交。”</p>
-          <p class="wake-access">开启后，语音、文字和图标所在的整块屏幕会发送给 OpenAI。需自备 API 密钥，费用另计。</p>
-          <a class="more" href="docs/awaken.html">
-            了解觉醒与使用条件
-            <svg class="icon" aria-hidden="true" width="16" height="16"><use href="assets/icons.svg#right"></use></svg>
-          </a>
+          <p class="wake-example"><span>“把音箱模型转到背面，放大一点，</span><span>用鼠标指一下 USB-C 接口。”</span></p>
         </div>
         <figure class="wake-demo">
-          <div class="wake-stage" aria-hidden="true">
-            <div class="wake-window wake-receipt">
-              <div class="wake-head"><span></span>门店系统</div>
-              <div class="wake-title">退款明细 <small>R-1042</small></div>
-              <div class="wake-row">礼品卡<b>¥200</b></div>
-              <div class="wake-row">银行卡<b>¥480</b></div>
-            </div>
-            <div class="wake-window wake-report">
-              <div class="wake-head"><span></span>验收记录</div>
-              <div class="wake-title">跨店退货<small>草稿</small></div>
-              <div class="wake-row">礼品卡退款<b><span>¥200</span></b></div>
-              <div class="wake-row">银行卡退款<b><span>¥480</span></b></div>
-            </div>
-            <div class="wake-eye">
-              <svg width="50" height="50"><use href="assets/icons.svg#awaken"></use></svg>
-              <span data-busy="正在操作">正在听</span>
-            </div>
-            <svg class="wake-pointer" width="36" height="40"><use href="assets/icons.svg#awaken-cursor"></use></svg>
+          <div class="wake-stage">
+            <picture aria-hidden="true">
+              <source media="(max-width: 560px)" srcset="assets/landing/awaken-narrow-zh.webp" width="1296" height="1408" />
+              <img src="assets/landing/awaken-zh.webp" width="1728" height="1288" loading="lazy" decoding="async" alt="觉醒在 Online 3D Viewer 中拖动音箱模型，转到背面，放大接口面板。指针移到红白插孔下方的 USB-C 接口旁。" />
+            </picture>
+            <video muted playsinline preload="none" disablepictureinpicture aria-label="觉醒在 Online 3D Viewer 中拖动音箱模型，转到背面，放大接口面板。指针移到红白插孔下方的 USB-C 接口旁。">
+              <source media="(max-width: 560px)" src="assets/landing/awaken-narrow-zh.webm" type="video/webm" />
+              <source media="(max-width: 560px)" src="assets/landing/awaken-narrow-zh.mp4" type="video/mp4" />
+              <source src="assets/landing/awaken-zh.webm" type="video/webm" />
+              <source src="assets/landing/awaken-zh.mp4" type="video/mp4" />
+            </video>
           </div>
           <figcaption>
-            <span>交互示意 · 门店系统验收</span>
+            <span>Online 3D Viewer · 操作示意</span>
             <button type="button" class="wake-toggle" hidden data-start="播放" data-pause="暂停" data-resume="继续" data-replay="重播">
               <svg class="icon" width="16" height="16" aria-hidden="true" viewBox="0 0 24 24">
                 <path class="wake-loop" d="M3 11a9 9 0 1 1 2.5 7.3M3 5v6h6"/>
@@ -920,8 +908,18 @@
               </svg>
               <span>播放</span>
             </button>
+            <button class="wake-expand" type="button" hidden aria-label="全屏播放觉醒演示" title="全屏播放">
+              <svg class="icon" width="16" height="16" aria-hidden="true"><use href="assets/icons.svg#expand"></use></svg>
+            </button>
           </figcaption>
         </figure>
+        <div class="wake-info">
+          <p class="wake-access">开启后，语音、文字和图标所在的整块屏幕会发送给 OpenAI。需自备 API 密钥，费用另计。</p>
+          <a class="more" href="docs/awaken.html">
+            了解觉醒与使用条件
+            <svg class="icon" aria-hidden="true" width="16" height="16"><use href="assets/icons.svg#right"></use></svg>
+          </a>
+        </div>
       </section>
       <section class="extensions wrap" aria-labelledby="connect-heading" id="extensions">
         <h2 id="connect-heading">把你的方法和工具带进对话。</h2>

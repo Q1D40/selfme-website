@@ -1,113 +1,134 @@
-// Illustrative playback only. No microphone, capture or model connection.
+// A silent, local recording. The result image also works without JavaScript.
 ;(() => {
   'use strict'
   const demo = document.querySelector('.wake-demo')
   if (!demo) return
   const stage = demo.querySelector('.wake-stage')
+  const video = stage.querySelector('video')
   const toggle = demo.querySelector('.wake-toggle')
   const label = toggle.querySelector('span')
-  const eye = stage.querySelector('.wake-eye svg')
-  const caption = stage.querySelector('.wake-eye span')
-  const listening = caption.textContent
-  const pointer = stage.querySelector('.wake-pointer')
-  const values = [...stage.querySelectorAll('.wake-receipt b')]
-  const fields = [...stage.querySelectorAll('.wake-report b')]
+  const expand = demo.querySelector('.wake-expand')
   const reduced = matchMedia('(prefers-reduced-motion: reduce)')
-  const duration = 8600
-  let frame = 0
-  let elapsed = 0
-  let last = 0
-  let points = []
+  const narrow = matchMedia(video.querySelector('source').media)
+  const canExpand = document.fullscreenEnabled && video.requestFullscreen
+  let small = narrow.matches
   let visible = false
-  let started = false
-  let requested = false
+  let wanted = !reduced.matches && !navigator.connection?.saveData
+  let failed = false
 
-  function measure() {
-    const box = stage.getBoundingClientRect()
-    const hotspot = pointer.getBoundingClientRect().width
-    points = [eye, ...fields].map((element, i) => {
-      const r = element.getBoundingClientRect()
-      return [r.left - box.left + r.width * (i ? .72 : .5) - hotspot * 4 / 22,
-        r.top - box.top + r.height / 2 - hotspot * 4 / 22]
-    })
-  }
-
-  function toggleLabel(mode) {
+  function update() {
+    const mode = video.ended ? 'replay' : !video.paused ? 'pause' : video.currentTime ? 'resume' : 'start'
     toggle.dataset.mode = mode
     label.textContent = toggle.dataset[mode]
   }
 
-  function paint(t) {
-    const done = t >= duration
-    const saying = done || t < 380 ? listening : caption.dataset.busy
-    if (caption.textContent !== saying) caption.textContent = saying
-    values.forEach((n, i) => n.classList.toggle('active', t >= 850 + i * 850 && t < 3000))
-    fields.forEach((n, i) => {
-      const at = 3830 + i * 1910
-      n.classList.toggle('active', t >= at && t < at + 1500)
-      n.classList.toggle('empty', t < at + 500)
-    })
-    const fly = t >= 2900 && t < 8070 && !reduced.matches
-    pointer.style.visibility = fly ? 'visible' : 'hidden'
-    if (!fly) return
-    const leg = t < 5010 ? 0 : t < 7110 ? 1 : 2
-    const a = points[leg]
-    const b = points[(leg + 1) % 3]
-    const progress = Math.max(0, Math.min(1, (t - [2900, 5010, 7110][leg]) / [930, 730, 960][leg]))
-    const ease = progress * progress * (3 - 2 * progress)
-    const arc = Math.sin(Math.PI * ease) * [22, -7, -25][leg]
-    pointer.style.left = a[0] + (b[0] - a[0]) * ease + arc + 'px'
-    pointer.style.top = a[1] + (b[1] - a[1]) * ease + 'px'
-    const scale = Math.min(1, (t - 2900) / 260, (8070 - t) / 260)
-    const press = [3830, 5740].some(at => t >= at && t < at + 120)
-    pointer.style.transform = 'scale(' + (press ? .85 : scale) + ')'
-  }
-
-  function tick(now) {
-    elapsed = Math.min(duration, elapsed + (last ? now - last : 0))
-    last = now
-    paint(elapsed)
-    if (elapsed < duration) frame = requestAnimationFrame(tick)
-    else {
-      frame = 0
-      requested = false
-      toggleLabel('replay')
-    }
-  }
-
   function sync() {
-    cancelAnimationFrame(frame)
-    frame = last = 0
-    if (requested && visible && !document.hidden) {
-      toggleLabel('pause')
-      frame = requestAnimationFrame(tick)
-    } else toggleLabel(elapsed >= duration ? 'replay' : elapsed ? 'resume' : 'start')
+    if (failed) return
+    if (!wanted || document.hidden || !(visible || video.controls)) {
+      video.pause()
+    } else if (video.paused && !video.ended) {
+      video.play().catch((error) => {
+        // A browser may require a gesture. Keep the still and the play button.
+        if (error.name !== 'AbortError') wanted = false
+        update()
+      })
+    }
+    update()
   }
-  function reset() {
-    started = requested = false
-    elapsed = reduced.matches ? duration : 0
-    paint(elapsed)
+
+  function play() {
+    if (video.ended) video.currentTime = 0
+    // A manual play request also works when only the controls are in view.
+    visible = true
+    wanted = true
     sync()
   }
-  toggle.addEventListener('click', () => {
-    started = true
-    if (elapsed >= duration) elapsed = 0
-    requested = !requested
-    sync()
+
+  function fallback() {
+    failed = true
+    stage.classList.remove('show-video')
+    toggle.hidden = expand.hidden = true
+  }
+
+  video.addEventListener('error', fallback)
+  video.querySelector('source:last-of-type').addEventListener('error', fallback)
+  video.addEventListener('playing', () => {
+    stage.classList.add('show-video')
+    wanted = true
+    update()
   })
-  document.addEventListener('visibilitychange', sync)
-  reduced.addEventListener('change', reset)
-  new ResizeObserver(() => {
-    pointer.style.transform = ''
-    measure()
-    paint(elapsed)
-  }).observe(stage)
-  new IntersectionObserver(([entry]) => {
-    visible = entry.intersectionRatio >= .45
-    if (visible && !started && !reduced.matches) started = requested = true
+  video.addEventListener('pause', () => {
+    if (video.controls && !document.hidden) wanted = false
+    update()
+  })
+  video.addEventListener('ended', () => {
+    wanted = false
+    update()
+  })
+  toggle.addEventListener('click', () => {
+    if (video.paused || video.ended) play()
+    else {
+      wanted = false
+      sync()
+    }
+  })
+
+  // The mobile cut comes from a narrower notebook, with the same timeline.
+  function fit() {
+    if (small === narrow.matches || video.controls || failed) return
+    small = narrow.matches
+    const time = video.currentTime
+    const resume = time && !video.ended && stage.classList.contains('show-video')
+    stage.classList.remove('show-video')
+    video.load()
+    if (resume) {
+      video.currentTime = time
+      video.addEventListener('seeked', () => stage.classList.add('show-video'), { once: true })
+    }
     sync()
-  }, { threshold: [0, .45] }).observe(stage)
-  measure()
-  reset()
+  }
+  narrow.addEventListener('change', fit)
+  function exitFullscreen() {
+    video.controls = false
+    fit()
+    sync()
+  }
+  expand.addEventListener('click', async () => {
+    video.controls = true
+    play()
+    try {
+      if (canExpand) await video.requestFullscreen()
+      else video.webkitEnterFullscreen()
+    } catch {
+      exitFullscreen()
+    }
+  })
+  video.addEventListener('fullscreenchange', () => {
+    if (document.fullscreenElement !== video) exitFullscreen()
+  })
+  video.addEventListener('webkitendfullscreen', exitFullscreen)
+
+  document.addEventListener('visibilitychange', sync)
+  reduced.addEventListener('change', () => {
+    if (reduced.matches && !video.controls) {
+      wanted = false
+      sync()
+      stage.classList.remove('show-video')
+      video.load()
+      update()
+    }
+  })
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(([entry]) => {
+      // Start once there is enough to see. Avoid toggling on small scrolls.
+      visible = entry.isIntersecting && (visible || entry.intersectionRatio >= .45)
+      sync()
+    }, { threshold: [0, .45] }).observe(stage)
+  } else {
+    visible = true
+    wanted = false
+  }
+  update()
   toggle.hidden = false
+  expand.hidden = !(canExpand || video.webkitEnterFullscreen)
 })()

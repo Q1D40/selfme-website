@@ -187,7 +187,7 @@ test('演示按需播放，两种语言的旁白都有对应字幕和直达链�
   const timelines = []
   for (const [i, page] of home.entries()) {
     const stem = 'assets/landing/tour-' + (i ? 'en' : 'zh')
-    const player = page.match(/<video\b[^>]*>[\s\S]*?<\/video>/)[0]
+    const player = page.match(/<dialog class="cinema"[^>]*>[\s\S]*?(<video\b[^>]*>[\s\S]*?<\/video>)/)[1]
     assert.match(player, /\bcontrols\b/)
     assert.match(player, /preload="none"/)
     assert.doesNotMatch(player, /\b(?:autoplay|muted)\b/)
@@ -336,7 +336,7 @@ test('公开仓库的文档和源码入口与本地文件、章节对应', () =>
   }
 })
 
-test('觉醒演示只在页面内播放。两种语言的验收草稿与门店系统金额一致', () => {
+test('觉醒演示使用双语的本地静音录屏，窄屏提供独立画面，关闭动态效果仍可看清结果', () => {
   const demo = read('scripts/awaken.js')
   assert.doesNotMatch(demo, /getUserMedia|getDisplayMedia|mediaDevices|fetch\s*\(|XMLHttpRequest|WebSocket|sendBeacon|\.submit\(/)
   assert.match(demo, /prefers-reduced-motion/)
@@ -347,10 +347,33 @@ test('觉醒演示只在页面内播放。两种语言的验收草稿与门店�
     assert.match(part, /OpenAI/)
     assert.match(part, i ? /full display/ : /整块屏幕/)
     assert.match(part, i ? /billed separately/ : /费用另计/)
-    assert.match(part, i ? /Test report/ : /验收记录/)
-    assert.match(part, i ? /Draft/ : /草稿/)
-    assert.deepEqual(part.match(/¥\d+/g), ['¥200', '¥480', '¥200', '¥480'])
-    assert.doesNotMatch(part, /<form|<input/)
+    const request = part.match(/<p class="wake-example">([\s\S]*?)<\/p>/)[1]
+    assert.match(request, i ? /speaker.*zoom.*point.*USB-C/ : /音箱.*背面.*放大.*指.*USB-C/)
+    assert.doesNotMatch(part, /<form|<input|wake-window|wake-receipt|wake-report/)
+    const video = part.match(/<video\b[^>]*>[\s\S]*?<\/video>/)[0]
+    assert.match(video, /muted playsinline preload="none"/)
+    assert.doesNotMatch(video, /\b(?:autoplay|loop)\b/)
+    const description = part.match(/<img [^>]*alt="([^"]+)"/)[1]
+    assert.match(description, /Online 3D Viewer.*USB-C/)
+    assert.equal(attributes(video, 'aria-label')[0], description)
+    assert.ok(video.indexOf('awaken-narrow-') < video.indexOf('awaken-' + (i ? 'en' : 'zh')))
+    for (const mobile of [true, false]) {
+      const stem = 'assets/landing/awaken-' + (mobile ? 'narrow-' : '') + (i ? 'en' : 'zh')
+      assert.ok(part.includes(stem + '.webp"'))
+      for (const format of ['mp4', 'webm']) {
+        const file = stem + '.' + format
+        assert.ok(video.includes(file + '" type="video/' + format + '"'), file)
+        const bytes = readFileSync(join(root, file))
+        assert.ok(bytes.length > 0 && bytes.length < 1024 * 1024, file)
+        if (format === 'mp4') {
+          assert.equal(bytes.toString('ascii', 4, 8), 'ftyp')
+          assert.ok(bytes.includes('vide') && !bytes.includes('soun'), file)
+        } else {
+          assert.equal(bytes.readUInt32BE(0), 0x1a45dfa3)
+          assert.ok(bytes.includes('V_VP9') && !bytes.includes('A_OPUS'), file)
+        }
+      }
+    }
     for (const state of ['start', 'pause', 'resume', 'replay']) {
       assert.equal(attributes(part, 'data-' + state).length, 1)
     }
