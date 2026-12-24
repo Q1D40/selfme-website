@@ -7,6 +7,7 @@ description: "Identify which tool and account handle a request, why the executio
 SelfMe prepares context, hands the work to the selected tool and brings progress, requests for input and results back into the conversation. One request can involve multiple tool calls, experts and external services.
 
 <GuideRoute title="From request to result" :steps='[["Conversation","Set the goal, materials and scope."],["Local AI tool","Work with the request and project context."],["Delivery","Return results and available evidence to the chat."]]' />
+This page covers tasks in chat. [Awaken](./awaken.md#key) connects directly to OpenAI. The tool selected for a chat receives an inserted task draft only after you send it.
 
 ## From message to task {#path}
 

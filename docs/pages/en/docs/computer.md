@@ -5,6 +5,7 @@ description: "Choose a window on macOS or Windows. Distinguish viewing, control 
 # Computer Use
 
 Computer Use lets you inspect a running app or reproduce an interaction in a desktop window. Specify the target and permitted actions.
+To give spoken instructions while switching apps, see [Awaken](./awaken.md#choose). It has a separate setup, sharing scope and cost.
 
 ## Check device permissions {#permission}
 

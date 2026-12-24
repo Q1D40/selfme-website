@@ -5,6 +5,7 @@ description: "Dictate a draft, keep or cancel the transcription, and use the mic
 # Dictate a message
 
 Select the microphone at the bottom right of the composer. SelfMe transcribes speech on your computer. The text goes into your draft. You can edit it before sending it to your AI tool.
+To ask about the screen or direct actions in other apps by voice, use [Awaken](./awaken.md#choose).
 
 ## Dictate, keep or discard text {#dictate}
 

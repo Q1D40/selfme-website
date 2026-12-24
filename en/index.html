@@ -20,6 +20,7 @@
     <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png" />
     <link rel="mask-icon" href="../assets/safari-pinned-tab.svg" color="#008c77" />
     <link rel="stylesheet" href="../styles/main.css" />
+    <link rel="stylesheet" href="../styles/awaken.css" />
     <link rel="stylesheet" href="../styles/player.css" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="SelfMe" />
@@ -61,6 +62,7 @@
     <script defer src="../scripts/release-model.js"></script>
     <script defer src="../scripts/release.js"></script>
     <script defer src="../scripts/main.js"></script>
+    <script defer src="../scripts/awaken.js"></script>
     <script defer src="../scripts/player.js"></script>
     <script defer src="../scripts/downloads.js"></script>
   </head>
@@ -919,6 +921,60 @@
             </dl>
           </article>
         </div>
+      </section>
+      <section class="wake wrap" id="awaken" aria-labelledby="awaken-heading">
+        <div class="wake-intro">
+          <h2 id="awaken-heading">
+            One request,
+            <br />
+            across windows.
+          </h2>
+          <p>
+            <strong class="feature-name">
+              <svg class="icon" aria-hidden="true" width="19" height="19"><use href="../assets/icons.svg#awaken"></use></svg>
+              Awaken <span class="wake-beta">Beta</span>
+            </strong>
+            works with what’s on your screen. Speak or type to guide SelfMe across apps. Ask it to check a value, fill a form, or change course as you go.
+          </p>
+          <p class="wake-example">“Fill in both refund amounts on the test report. Don’t submit it yet.”</p>
+          <p class="wake-access">When active, Awaken sends your voice, text and the full display with its icon to OpenAI. Bring your own API key. Usage is billed separately.</p>
+          <a class="more" href="docs/awaken.html">
+            Set up Awaken
+            <svg class="icon" aria-hidden="true" width="16" height="16"><use href="../assets/icons.svg#right"></use></svg>
+          </a>
+        </div>
+        <figure class="wake-demo">
+          <div class="wake-stage" aria-hidden="true">
+            <div class="wake-window wake-receipt">
+              <div class="wake-head"><span></span>Store register</div>
+              <div class="wake-title">Refund details <small>R-1042</small></div>
+              <div class="wake-row">Gift card<b>¥200</b></div>
+              <div class="wake-row">Bank card<b>¥480</b></div>
+            </div>
+            <div class="wake-window wake-report">
+              <div class="wake-head"><span></span>Test report</div>
+              <div class="wake-title">Cross-store return<small>Draft</small></div>
+              <div class="wake-row">Gift card refund<b><span>¥200</span></b></div>
+              <div class="wake-row">Bank card refund<b><span>¥480</span></b></div>
+            </div>
+            <div class="wake-eye">
+              <svg width="50" height="50"><use href="../assets/icons.svg#awaken"></use></svg>
+              <span data-busy="Taking action">Listening</span>
+            </div>
+            <svg class="wake-pointer" width="36" height="40"><use href="../assets/icons.svg#awaken-cursor"></use></svg>
+          </div>
+          <figcaption>
+            <span>Illustration · Testing the register</span>
+            <button type="button" class="wake-toggle" hidden data-start="Play" data-pause="Pause" data-resume="Resume" data-replay="Replay">
+              <svg class="icon" width="16" height="16" aria-hidden="true" viewBox="0 0 24 24">
+                <path class="wake-loop" d="M3 11a9 9 0 1 1 2.5 7.3M3 5v6h6"/>
+                <path class="wake-pause" d="M8 5v14m8-14v14" stroke-width="3"/>
+                <path class="wake-play" d="M6 4l13 8-13 8Z"/>
+              </svg>
+              <span>Play</span>
+            </button>
+          </figcaption>
+        </figure>
       </section>
       <section class="extensions wrap" aria-labelledby="connect-heading" id="extensions">
         <h2 id="connect-heading">Bring your tools into the chat.</h2>

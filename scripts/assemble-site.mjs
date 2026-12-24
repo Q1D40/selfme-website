@@ -13,6 +13,8 @@ const files = [
   'en/index.html',
   'styles/main.css',
   'styles/player.css',
+  'styles/awaken.css',
+  'scripts/awaken.js',
   'scripts/main.js',
   'scripts/player.js',
   'scripts/downloads.js',

@@ -16,11 +16,14 @@ SelfMe stores work records on your computer. Selected AI tools, model providers,
 | Memory, outline and continuous improvement | Project material used for review or organization. Tools can run between messages. |
 | Web, search and connectors | Queries, URLs, selected content and permitted actions. Connection tests may request a list of tools. |
 | Computer Use | Target window images, controls and action results. |
+| [Awaken](./awaken.md#start) | OpenAI receives your voice, submitted text, the display with the icon, relevant window information, recent activity and Awaken preferences. Muting leaves screen sharing on. |
 | App updates and tool installation | Version requests, platform information and downloads. |
 
-Speech recognition runs locally. Sent transcripts follow the same path as typed messages. Each CLI manages its own sessions, account and model or gateway configuration. Follow your organization’s requirements for work materials.
+Dictation in the chat composer runs locally. Sent transcripts follow the same path as typed messages. Each CLI manages its own sessions, account and model or gateway configuration. Follow your organization’s requirements for work materials.
 
 ## Manage access and usage {#cost}
+
+Awaken uses a separate OpenAI API project. Testing a key also uses the models. [End the session](./awaken.md#stop) when finished and review usage on the OpenAI platform.
 
 Start with a redacted copy and one small read-only task. Read-only work can still send material to a model for analysis. Keep the scope specific and unrelated data out of the project.
 
@@ -34,7 +37,7 @@ The installed app uses these defaults.
 - Windows uses `%APPDATA%\SelfMe`.
 - Development builds use `SelfMe-dev`. A configured `SELFME_DATA_DIR` takes precedence.
 
-The database, interface storage and local folders can include drafts, task history, command output, attachments and working files. Protection for SelfMe-managed connector credentials has a limited scope. It does not encrypt conversations, attachments or [backups](./backup.md).
+The database, interface storage and local folders can include drafts, task history, command output, attachments and working files. SelfMe encrypts the connector credentials and Awaken key it stores. It does not encrypt conversations, attachments or [backups](./backup.md).
 
 ## Delete records and revoke access {#remove}
 

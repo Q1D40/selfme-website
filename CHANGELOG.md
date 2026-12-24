@@ -4,6 +4,15 @@
 
 This log tracks website changes. See [GitHub Releases](https://github.com/Q1D40/selfme/releases) for desktop versions and downloads.
 
+## 2026-12-24
+
+### 觉醒 · Awaken
+
+- 首页以跨店退货验收为例，演示如何把两笔退款从门店系统填入待核对的草稿。演示在网页内播放，不请求设备权限。
+- 中英文手册新增觉醒设置与操作图解，区分听写、电脑操作和觉醒，说明 API 费用、画面共享、跨屏使用、停止和退出。
+- The homepage illustrates moving two refund amounts from a register to a draft test report. The demo plays locally without asking for device access.
+- The guide covers Awaken setup, controls and troubleshooting in both languages. It distinguishes dictation, Computer Use and Awaken, including API charges, screen sharing and how to stop.
+
 ## 2026-12-20
 
 ### 个人记忆 · Personal memory

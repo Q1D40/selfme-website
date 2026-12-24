@@ -30,7 +30,7 @@
     lastControl = event.target.closest('button, summary, .capture, .watch')
   })
   function updateDestination() {
-    const sections = all('#demo, #tools, #features, #review, #methods, #extensions, #open-source, #get')
+    const sections = all('#demo, #tools, #features, #review, #methods, #awaken, #extensions, #open-source, #get')
     const rect = lastControl?.getBoundingClientRect()
     const focused =
       rect && rect.top >= header.offsetHeight && rect.bottom <= innerHeight && lastControl.closest('section[id]')

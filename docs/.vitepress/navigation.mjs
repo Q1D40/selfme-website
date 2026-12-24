@@ -5,6 +5,7 @@ export const chapters = [
     ['install', '安装 SelfMe', 'Install SelfMe'],
     ['tools', '接入 AI 工具', 'Connect an AI tool'],
     ['interface', '界面与快捷键', 'Interface and shortcuts'],
+    ['awaken', '觉醒（Beta）', 'Awaken (Beta)'],
   ],
   ['项目与对话', 'Projects and chats',
     ['projects', '项目、目录与对话归属', 'Projects and folders'],

@@ -137,7 +137,7 @@ test('首页素材都有用途，桌面特写与手机首图尺寸和文件相�
   }
 })
 
-test('检查、持续改进和工作台在正文中沿用桌面应用的图标与名称', () => {
+test('检查、持续改进、工作台和觉醒在正文中沿用桌面应用的图标与名称', () => {
   for (const [i, page] of home.entries()) {
     const labels = [...page.matchAll(/<strong class="feature-name">([\s\S]*?)<\/strong>/g)]
     assert.deepEqual(
@@ -145,7 +145,8 @@ test('检查、持续改进和工作台在正文中沿用桌面应用的图标�
       [
         ['sparkles', i ? 'Review deliverable' : '体验并检查'],
         ['refresh', i ? 'Continuous improvement' : '持续改进'],
-        ['workbench', i ? 'Workbenches' : '专业工作台']
+        ['workbench', i ? 'Workbenches' : '专业工作台'],
+        ['awaken', i ? 'Awaken Beta' : '觉醒 Beta']
       ]
     )
   }
@@ -331,6 +332,27 @@ test('公开仓库的文档和源码入口与本地文件、章节对应', () =>
         const sections = Array.from(content.matchAll(/^## (.+)$/gm), (m) => m[1].trim().toLowerCase().replaceAll(' ', '-'))
         assert.ok(sections.includes(decodeURIComponent(anchor)), repo + '/' + file + '#' + anchor)
       }
+    }
+  }
+})
+
+test('觉醒演示只在页面内播放。两种语言的验收草稿与门店系统金额一致', () => {
+  const demo = read('scripts/awaken.js')
+  assert.doesNotMatch(demo, /getUserMedia|getDisplayMedia|mediaDevices|fetch\s*\(|XMLHttpRequest|WebSocket|sendBeacon|\.submit\(/)
+  assert.match(demo, /prefers-reduced-motion/)
+  assert.match(demo, /visibilitychange/)
+  for (const [i, page] of home.entries()) {
+    const part = page.match(/<section class="wake wrap"[^>]*>([\s\S]*?)<\/section>/)[1]
+    assert.match(part, /href="docs\/awaken.html"/)
+    assert.match(part, /OpenAI/)
+    assert.match(part, i ? /full display/ : /整块屏幕/)
+    assert.match(part, i ? /billed separately/ : /费用另计/)
+    assert.match(part, i ? /Test report/ : /验收记录/)
+    assert.match(part, i ? /Draft/ : /草稿/)
+    assert.deepEqual(part.match(/¥\d+/g), ['¥200', '¥480', '¥200', '¥480'])
+    assert.doesNotMatch(part, /<form|<input/)
+    for (const state of ['start', 'pause', 'resume', 'replay']) {
+      assert.equal(attributes(part, 'data-' + state).length, 1)
     }
   }
 })

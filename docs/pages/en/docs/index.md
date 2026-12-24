@@ -10,6 +10,8 @@ Open **New conversation** and describe what you want to do. For a one-off questi
 
 **First time here?** [Install SelfMe](./install.md) and [connect one tool](./tools.md#detect) in **Settings → AI tools**. No SelfMe account required.
 
+Want to work on the desktop by voice? [Set up Awaken (Beta)](./awaken.md) with a separate OpenAI API key.
+
 </div>
 
 ## Send your first request {#start}

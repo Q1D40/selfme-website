@@ -10,6 +10,8 @@ description: "连接一款 AI 工具，发出第一个请求。了解什么时�
 
 **首次使用**　[安装 SelfMe](./install.md)，在「设置 → AI 工具」里[接入一款工具](./tools.md#detect)即可。无需注册 SelfMe 账号。
 
+想直接在桌面上边说边做？[开启觉醒（Beta）](./awaken.md)，需要单独配置 OpenAI API。
+
 </div>
 
 ## 发出第一个请求 {#start}

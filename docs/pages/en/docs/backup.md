@@ -15,7 +15,7 @@ Keep SelfMe’s records and external project files together when moving computer
 | External folders you added to projects | Copy separately and check the destination paths. References, excerpts and results can still appear in the backup. |
 | Links or special files | Check the preview and restore separately if needed. |
 | Local CLIs, tool sign-ins and system permissions | Install, sign in and verify on the destination. |
-| SelfMe-managed connector credential files and independent browser profiles | Excluded. Reconnect as needed on the destination. |
+| Connector credentials saved by SelfMe, the [Awaken API key](./awaken.md#key) and independent browser profiles | Excluded. Reconnect as needed on the destination. |
 
 **The exported file is unencrypted.** The database snapshot may include records removed from the list. Limit access to authorized people. Keep backups out of public repositories and bug reports.
 
