@@ -23,7 +23,7 @@ Pick members from the `@` menu. Adding experts makes them available without aski
 
 SelfMe coordinates tasks using current instructions, prerequisites and permissions. Independent investigations may run in parallel. Work that depends on an earlier result or needs to modify the same workspace may run in sequence.
 
-Expand **Expert collaboration** to inspect progress. A prerequisite wait means a required result is missing. For a shared workspace wait, check for other writes in progress. Waiting for an answer or permission calls for your input.
+Expand the collaboration summary to see who is handling each task, which tool they’re using and what they’ve done so far. **Waiting for dependencies** means a result is still pending. **Waiting for the shared workspace** means another task is using it. Both waits resolve automatically when the dependency or workspace is ready. Questions and permission requests appear in the conversation.
 
 Separate opinions and expert discussions run under read-only restrictions. To implement and verify a change, request execution and check [conversation permissions](./approvals.md). Some tools can answer a normal request but cannot provide a controllable independent session.
 
@@ -33,14 +33,18 @@ Open **Conversation members** and select the tool under an expert’s name to [a
 
 ## Check what came back {#result}
 
-Start with SelfMe’s summary. For example, one expert can change the search logic and another can repeat the original steps. Expand **Expert collaboration** if the findings differ or you want to follow up with one expert.
+Start with SelfMe’s summary. Expand it to check a particular finding. The summary counts participating experts and completed tasks separately. One expert can handle several tasks. A task still counts once if another expert takes it over.
 
-<GuideShot image="team-result" alt="The implementation expert checked the write condition. The verification expert retested a late reply. Read the evidence from each." width="1456" height="472" />
+<GuideShot image="team-result" alt="Two experts completed two tasks. The implementation expert checked the write condition and the verification expert retested late responses. Each task has its own activity." width="1456" height="414" />
 
-The 2/2 count tracks assignments. Check that the reviewer ran the changed revision under the original conditions. See [Review code and tests](./development.md).
+For example, the implementation expert checked when the list can update. To check whether an old response could overwrite the new list, open **View activity** under **Retest late responses**. Did the reviewer switch workspaces before letting the old request finish? Where available, **View source** takes you to the supporting evidence. See [Review code and tests](./development.md).
 
-The record surfaces relevant progress, findings and disagreements. Some exchanges pass between tasks without appearing line by line in the main conversation. Ask “Which conclusions were tested? Which are inferences? List the files and checks behind each.”
+**Completed** means the expert returned a result. Check what happened to that result.
 
-Subtasks started by a tool itself may appear in **Native collaboration records**. Those records are distinct from the expert roster you selected in SelfMe. Member count alone cannot tell you how many tasks ran.
+- **Feedback**. **Read** means the recipient saw the suggestion. **Adopted** means they decided to use it.
+- **File changes**. When an expert works in a separate copy, **Merged** means the changes reached the project workspace. For **Not merged**, compare the files before deciding what to keep. You’ll see **Locate proposed change** or a linked filename only if the tool reported a change to the corresponding file. If you see **Recovery needed**, inspect the existing files before repeating any edits.
+- **Read-only checks**. **Verified** means the expert’s checks passed and each has supporting evidence from this run. The result applies only to the checks performed.
 
-If a result is missing, inspect existing files and actions first. Identify completed steps and resume from the missing one. Avoid having two people rewrite the same file at once.
+### Subagents started by a tool {#subagents}
+
+When a tool reports its own collaboration activity, a **Subagents** entry appears with the tool’s name. Expand it to inspect the tasks, progress and results the tool reported. These tasks are counted separately and do not add experts to your conversation. **Status unconfirmed** means the tool has yet to report a clear outcome. Check existing actions and files before trying again.

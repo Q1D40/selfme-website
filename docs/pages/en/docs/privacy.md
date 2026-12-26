@@ -39,6 +39,8 @@ The installed app uses these defaults.
 
 The database, interface storage and local folders can include drafts, task history, command output, attachments and working files. SelfMe encrypts the connector credentials and Awaken key it stores. It does not encrypt conversations, attachments or [backups](./backup.md).
 
+SelfMe may create a separate working copy of project files for an expert in its local data folder. After a successful merge, SelfMe tries to remove the copy. [Unmerged changes](./collaboration.md#result) may remain in the local copy. Backups exclude these copies, so save any changes you want to keep before moving to another computer.
+
 ## Delete records and revoke access {#remove}
 
 - **Organize the list** by archiving. Deleting a chat removes it from the list. Deletion markers and related database records can remain, as can project decisions, output files, external tool history and backups. Uninstalling does not guarantee erasure.

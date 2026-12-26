@@ -13,6 +13,7 @@ Keep SelfMe’s records and external project files together when moving computer
 | Project records, chats, drafts, preferences, app-managed attachments, standalone chat folders and custom capability files | Included in the SelfMe backup. |
 | Personal memory | Entries are restored with personal memory turned off. Review them in **Settings → General → Personal memory** before deciding whether to enable it. |
 | External folders you added to projects | Copy separately and check the destination paths. References, excerpts and results can still appear in the backup. |
+| Experts’ separate working copies | Excluded. Before moving, [review unmerged changes](./collaboration.md#result) and save a separate copy of any you want to keep. |
 | Links or special files | Check the preview and restore separately if needed. |
 | Local CLIs, tool sign-ins and system permissions | Install, sign in and verify on the destination. |
 | Connector credentials saved by SelfMe, the [Awaken API key](./awaken.md#key) and independent browser profiles | Excluded. Reconnect as needed on the destination. |
