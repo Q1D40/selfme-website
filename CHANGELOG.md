@@ -4,6 +4,13 @@
 
 This log tracks website changes. See [GitHub Releases](https://github.com/Q1D40/selfme/releases) for desktop versions and downloads.
 
+## 2026-12-26
+
+### 觉醒 · Awaken
+
+- 觉醒指南区分了普通追问与本人验证，补充了预览草稿、口述确认和直接填入对话的用法。
+- The Awaken guide distinguishes follow-up questions from personal verification and explains how to preview drafts, accept them by voice or add text directly to chat.
+
 ## 2026-12-24
 
 ### 觉醒 · Awaken

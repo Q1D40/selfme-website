@@ -58,7 +58,9 @@ Once the preview updates, check **Layout** on the right and the table on the lef
 
 <GuideShot image="awaken-mark" alt="The green outline marks the Layout control. The × appears on hover and clears the outline without changing the Portrait setting." width="768" height="380" />
 
-**Questions and replies.** Awaken usually works quietly. Answers appear in a bubble. Say “Read that aloud” for a spoken reply. If Awaken asks which window you mean, answer with its title or a detail you see on screen.
+**Questions and replies.** Awaken usually works quietly. Answers appear in a bubble. Say “Read that aloud” for a spoken reply. If Awaken asks which window you mean, name the window or describe what you see. Reply by voice or text. Awaken keeps the remaining steps, so you don’t need to repeat the whole request.
+
+**While a page loads**, Awaken checks the screen again. If a control moves or a click misses, it can look for another route. If it can’t find the target, you can give a hint by voice or text. Awaken won’t automatically repeat a submission when the result is unclear.
 
 ## Type, mute or move the icon {#input}
 
@@ -70,20 +72,25 @@ Opening the text field leaves the microphone in its current state. To mute, clic
 
 If the icon covers something you need, drag it horizontally and release to dock it at the left, center or right. On multiple displays, it follows the foreground window. Moving the mouse alone won’t change displays. Following pauses while you drag the icon or edit a request. After switching full-screen spaces, check which display has the icon.
 
-## Bring a finding back to chat {#continue}
+## Add text to a SelfMe conversation {#continue}
 
-Suppose you’re developing the schedule page and notice that the portrait layout needs work. Ask Awaken to draft a task for your SelfMe conversation.
+While browsing a page, switching windows or filling out a form, Awaken works in the target app. Ask explicitly when you want something added to a SelfMe chat.
+
+**Preview first.** Suppose you’re developing the schedule page and want your project assistant to fix the print layout.
 
 > The last column should fit in portrait too. Keep the web layout as it is. Draft a task for SelfMe chat and let me review it.
 
-<GuideShot image="awaken-draft" alt="When Draft ready appears, review the task. Insert in chat adds the text to the composer without sending it." width="1280" height="692" />
+<GuideShot image="awaken-draft" alt="Preview a draft. Insert in chat appends the text to the composer and leaves it unsent." width="1280" height="692" />
 
-- **Insert in chat** appends the text to the conversation selected when you asked for the draft. Existing text and attachments stay in place. Add any files or screenshots you need before sending. Awaken doesn’t attach them automatically.
-- **To discard the draft**, hover over the bubble and click **×**. The draft waits about 45 seconds for a decision. If you switch conversations or the prompt times out, nothing is inserted.
+Say “Put that in the current chat” or click **Insert in chat**. You can also ask for a revision. To discard the draft, hover over the bubble and click **×**. The preview closes after about 45 seconds without inserting anything.
+
+**Add text directly.** If you know what you want, say “Append this to the current SelfMe chat box. Show the last column in portrait too.” You can leave the SelfMe window hidden. There’s no extra button to click.
+
+Both paths preserve existing text and attachments and **leave the message unsent**. Awaken doesn’t attach screenshots or web files. Switching conversations before insertion cancels the transfer. Return to the original chat to review, attach any materials and send.
 
 When composing a message in another app, you can say “Type it in the message box and leave it unsent.” Specify the recipient and message when you want it sent. If delivery is unclear, check the destination before asking again.
 
-## Stop a task, take over or end the session {#stop}
+## Stop a task, complete verification or end the session {#stop}
 
 | Goal | Action | Result |
 | --- | --- | --- |
@@ -91,10 +98,9 @@ When composing a message in another app, you can say “Type it in the message b
 | Dismiss an answer | Hover over the answer bubble and click **×**. | The answer closes. Awaken stays active. |
 | End Awaken | Hover over the eye and click **×** at the upper left. | Audio capture and screen sharing stop, the connection closes and the main SelfMe window returns. |
 
-**When Awaken asks you to take over**, it pauses the microphone, screen sharing and automated actions. Moving the pointer alone doesn’t trigger a takeover. Once you’ve handled the prompt, choose how to resume.
+**When you need to verify your identity or complete a protected step yourself**, Awaken pauses the microphone, screen sharing and automated actions. Complete that step, hide any sensitive information and click **Continue** at the top. Awaken checks the new screen before resuming any remaining steps it can verify. It won’t repeat an unconfirmed submission.
 
-- **Done, check the result** asks Awaken to look at the screen again and check the task. This option appears only when a recheck is available.
-- **Resume listening** or **Resume typing** restores sharing and waits for a new instruction. You can ask for something else.
+**When you start using the computer**, moving the pointer alone won’t interrupt Awaken. Typing, dragging or a click that changes the view can stop the current action. Give a new instruction when you’re ready.
 
 Locking the screen or putting the computer to sleep ends the session. After three minutes without interaction, the session ends automatically. Select **Stay connected** during the last 30 seconds to keep working. A single session ends just short of an hour. Ending the session won’t undo edits, recall sent messages or remove drafts you’ve inserted into chat.
 
@@ -113,6 +119,6 @@ Go to **Settings → Awaken**. Action speed controls pointer movement and pauses
 
 **Awaken can’t hear me.** Check mute and the selected input device. A lost voice connection stops the current action. If text input is available, keep typing or select the microphone to reconnect. Reconnecting won’t replay the last request.
 
-**The screen is out of date or an action stopped midway.** Stop the task. Check that the target is visible on the display with the icon and no dialog covers it. Verify completed steps and ask only for what remains. Complete identity checks and protected system prompts yourself.
+**If the screen lags or an action stops**, check the status at the top. If Awaken is listening, give the window name or describe the target. If paused for [personal verification](#stop), complete the check first. If a submission is unconfirmed, check the destination app before trying again.
 
 **Reporting a problem.** Include your operating system, display count, voice or text input, and the step that failed. Keep API keys, recordings, entire screen captures and transcripts out of public reports. [Privacy and costs](./privacy.md#sharing) · [Get help safely](./support.md)
