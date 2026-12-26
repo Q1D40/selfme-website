@@ -24,9 +24,9 @@ Start a chat with SelfMe alone, without experts or attachments. Try the [short v
 | Result | Next check |
 | --- | --- |
 | Both report sign-in, expired credentials or exhausted quota | Resolve access and usage with the tool, then recheck in SelfMe. |
-| Only the app reports an unavailable model | Check the member’s tool, refresh the model list, try [Follow CLI](./models.md#model) and inspect the run configuration. |
+| Only the app reports an unavailable model | Open the tool’s details and select the refresh button next to **Models**. If the model still says **Not listed**, return to where you selected it and [change the model or restore defaults](./models.md#updates) before retrying. |
 | A new chat works but the original project fails | Check the working folder, the tool’s folder trust and permissions, the previous session and task state. Only trust projects you know. |
-| Only one expert fails | Check that member’s CLI and the chat’s permissions. Verify the tool separately before retrying. |
+| Only one expert fails | Check the expert’s tool, model and parameters under **Conversation members**, then review chat permissions. Verify the tool separately before retrying. |
 | You get an answer but a file or webpage fails | Check the path, file scope, connector and web login. Keep unrelated permissions restricted. |
 
 ## Error or timeout after some progress {#detail}

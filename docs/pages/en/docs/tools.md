@@ -36,11 +36,11 @@ SelfMe runs tasks through the DeepSeek Harness SDK. If the web interface works b
 
 ## Verify an actual request {#verify}
 
-Choose the default tool for SelfMe. Open a new conversation, check the members and selected tool, then send a small request. This may consume credit.
+In **Settings → AI tools**, select the configuration next to **SelfMe** and choose a [default tool and model](./models.md#defaults). Open a new conversation, select the tool name below the composer to check your choice, then send a small request. This may consume credit.
 
 > I want to review an existing project. What information would you need from me? Answer in text only and leave files and the network alone.
 
-Check the responding member and look for any errors. Detection confirms that the tool was found. A reply verifies that the account and model completed this request. Check file access, browsing and other actions separately.
+Check who replied and hover over the tool name beside the author to see the [run configuration](./models.md#verify). Detection confirms that the tool was found. A reply verifies that the account could complete this request. Check file access, browsing and other actions separately.
 
 ## Missing or wrong executable {#choice}
 
@@ -61,4 +61,4 @@ If several paths appear, check which copy your account uses. A terminal alias ma
 
 Under **Executable location**, switch from **Find automatically** to **Choose path**. Select the executable or enter its absolute path, then recheck. The path must point to the program itself.
 
-If the terminal works but the app cannot complete a request, follow [tool diagnostics](./tool-errors.md). To use separate tools for experts, see [defaults and run configuration](./models.md#defaults).
+If the terminal works but the app cannot complete a request, follow [tool diagnostics](./tool-errors.md). To set tools, models or parameters for experts, see [tool and model defaults](./models.md#defaults).

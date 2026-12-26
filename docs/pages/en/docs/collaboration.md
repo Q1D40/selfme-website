@@ -27,7 +27,9 @@ Expand **Expert collaboration** to inspect progress. A prerequisite wait means a
 
 Separate opinions and expert discussions run under read-only restrictions. To implement and verify a change, request execution and check [conversation permissions](./approvals.md). Some tools can answer a normal request but cannot provide a controllable independent session.
 
-<GuideShot image="run-expert" alt="Open the tool next to a member to check the CLI used for that expert." width="1158" height="648" />
+Open **Conversation members** and select the tool under an expert’s name to [adjust the tool, model and parameters](./models.md#chat). Changes apply only to new tasks for that member in this chat. Two members based on the same expert can use different settings.
+
+<GuideShot image="run-expert" alt="The Implementation expert’s panel lets you choose a tool and model for this chat." width="1364" height="768" />
 
 ## Check what came back {#result}
 

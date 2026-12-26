@@ -40,7 +40,9 @@ Look for a draft card in the conversation. If you only get prose, clarify that y
 - **Keep the original.** Save a copy with a distinct name. Check a plugin’s version and shared skills. The copy has its own configuration but can still reference existing skills.
 - **Original deleted.** An earlier card can remain in history. Create a copy from an available draft or request a fresh draft using retained content. A historical card cannot silently replace a later entry with the same name.
 
-<GuideShot image="save-draft" alt="Check the responsibilities, instructions and CLI. Try, cancel and save are separate actions." width="1136" height="1160" />
+Select **Try it** to test the instructions with the current chat’s settings. **Configuration** in the draft sets [the tool, model and parameters the expert will use after saving](./models.md#defaults).
+
+<GuideShot image="save-draft" alt="The release reviewer draft includes responsibilities, instructions and configuration. You can try it or save the expert." width="1136" height="1168" />
 
 ## Resolve a conflict {#conflict}
 

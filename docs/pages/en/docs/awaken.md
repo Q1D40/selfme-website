@@ -104,14 +104,13 @@ When composing a message in another app, you can say “Type it in the message b
 
 Locking the screen or putting the computer to sleep ends the session. After three minutes without interaction, the session ends automatically. Select **Stay connected** during the last 30 seconds to keep working. A single session ends just short of an hour. Ending the session won’t undo edits, recall sent messages or remove drafts you’ve inserted into chat.
 
-## Adjust speed, shortcuts and preferences {#options}
+## Adjust the action pace and shortcut {#options}
 
-Go to **Settings → Awaken**. Action speed controls pointer movement and pauses between steps. It has no effect on network or model latency.
+In **Settings → Awaken**, **Action pace** defaults to **Balanced**. Select **Deliberate** to follow each step more easily. Select **Fast** for quicker pointer movement and shorter pauses between actions. This setting stays on your device and has no effect on network or model response times.
 
-<GuideShot image="awaken-options" alt="Balanced action speed, Ctrl+Shift+Space selected for the shortcut and a field for Awaken preferences." width="1572" height="672" />
+<GuideShot image="awaken-options" alt="Action pace is set to Balanced and the Awaken shortcut is set to Ctrl+Shift+Space." width="1572" height="376" />
 
-- **Awaken shortcut** is off by default. Choose Ctrl+Shift+Space or Ctrl+Shift+F8. The shortcut opens the start panel when idle and ends the session when active. If another app uses it, choose the other combination.
-- **Personal preferences** apply to Awaken only. Up to 600 characters are sent to OpenAI with requests. Try “Give me one step at a time when guiding me.” Leave out keys, passwords and customer data.
+**Awaken shortcut** is off by default. Choose Ctrl+Shift+Space or Ctrl+Shift+F8. The shortcut opens the start panel when idle and ends the session when active. If another app uses it, choose the other combination.
 
 ## Troubleshooting {#trouble}
 

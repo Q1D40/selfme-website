@@ -35,7 +35,7 @@ In **Manage memories**, edit or delete an entry, or clear the list. Editing a le
 Select the moon in the lower left to open **Memory and dreaming**. Check the displayed project, tool and status. With **Automatic dreaming** on, SelfMe looks for new material in recently active projects with completed work. Current defaults allow evaluation after about three idle minutes and roughly 30 minutes between automatic starts for a project. A timer alone does not guarantee eligible material.
 
 - To start manually, check the project and choose **Reflect now**. This uses local AI tool credit.
-- SelfMe normally prefers the tool used by the project’s most recent completed main task. It falls back to a default when there is no recorded tool. Check the connection if that tool is unavailable.
+- SelfMe prefers the tool used by the project’s most recent completed main task. If there’s no record, it uses the [tool you chose for SelfMe](./models.md#defaults). Check the connection if that tool is unavailable.
 - Foreground work takes priority. **Waiting for idle time** lets you finish other work. Resume a paused job manually. Changed evidence is checked again.
 - Turning off automatic dreaming stops future automatic runs. Existing project memory remains available.
 

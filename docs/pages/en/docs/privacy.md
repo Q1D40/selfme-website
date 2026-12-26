@@ -16,7 +16,7 @@ SelfMe stores work records on your computer. Selected AI tools, model providers,
 | Memory, outline and continuous improvement | Project material used for review or organization. Tools can run between messages. |
 | Web, search and connectors | Queries, URLs, selected content and permitted actions. Connection tests may request a list of tools. |
 | Computer Use | Target window images, controls and action results. |
-| [Awaken](./awaken.md#start) | OpenAI receives your voice, submitted text, the display with the icon, relevant window information, recent activity and Awaken preferences. Muting leaves screen sharing on. |
+| [Awaken](./awaken.md#start) | OpenAI receives your voice, submitted text, the display with the icon, relevant window information and recent activity. Muting leaves screen sharing on. |
 | App updates and tool installation | Version requests, platform information and downloads. |
 
 Dictation in the chat composer runs locally. Sent transcripts follow the same path as typed messages. Each CLI manages its own sessions, account and model or gateway configuration. Follow your organization’s requirements for work materials.

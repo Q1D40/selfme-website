@@ -5,7 +5,7 @@ description: "Set language, theme, result alerts, display and lock preferences. 
 # Appearance, alerts and background work
 
 Open **Settings → General** to manage the interface and desktop behavior.
-For desktop voice controls and action speed, see [Awaken settings](./awaken.md#options).
+For desktop voice controls and action pace, see [Awaken settings](./awaken.md#options).
 
 ## Voice input {#voice}
 

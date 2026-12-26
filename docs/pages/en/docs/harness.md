@@ -22,7 +22,7 @@ Local tools may use their own search, skills, extensions or browsers. SelfMe can
 
 | Observation | Check |
 | --- | --- |
-| A mention changed the model | Inspect the member’s tool and [reported run settings](./models.md#model) |
+| A mention changed the model | Compare the expert’s settings under **Conversation members** with the [run configuration](./models.md#verify) beside the reply |
 | Search returned results without a window | Check for native search, page reads or [background browsing](./browser.md#choose) |
 | A repository was read without the connector | The tool may have its own integration. For a specific account, select the [connector](./connectors.md#check) and verify its scope |
 | A page asks for sign-in again | Check the session in the embedded preview, everyday browser or dedicated window |
@@ -31,7 +31,7 @@ Local tools may use their own search, skills, extensions or browsers. SelfMe can
 ## Where settings take effect {#config}
 
 - **Conversation** · Set participants, their tools and shared permissions. Work already running may keep the earlier configuration.
-- **SelfMe settings** · Choose tool defaults, model preferences, browser and runtime behavior. Use Open in Terminal to reach the selected installation.
+- **SelfMe settings** · Choose tools, models and parameters for SelfMe and experts. Set browser and runtime preferences. Use Open in Terminal to reach the selected installation.
 - **Local tool or service** · Manage sign-in, provider, usage and native extensions. Options or variables scoped to one shell session can differ in the desktop app.
 - **Operating system** · Manage microphone, screen and input access. Approval in the chat cannot grant system privileges.
 

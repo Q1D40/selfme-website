@@ -6,6 +6,11 @@ This log tracks website changes. See [GitHub Releases](https://github.com/Q1D40/
 
 ## 2026-12-26
 
+### AI 工具与觉醒设置 · AI tools and Awaken settings
+
+- 中英文手册用新配图说明如何设置 SelfMe 和专家使用的工具与模型、只为当前对话调整参数，以及如何查看每次回复的配置。觉醒指南同步更新了操作节奏和快捷键的说明。
+- Both editions of the guide now show how to choose tools and models for SelfMe and experts, adjust settings for a single chat and check which settings a reply used. The Awaken guide also covers the updated action pace and shortcut controls.
+
 ### 觉醒 · Awaken
 
 - 觉醒指南区分了普通追问与本人验证，补充了预览草稿、口述确认和直接填入对话的用法。

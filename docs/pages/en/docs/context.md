@@ -38,8 +38,10 @@ A checkpoint helps retrieve history. It cannot change decisions or permissions. 
 | Move to a different project | Check [membership and working directory](./projects.md#move). |
 | Resume an action with an unknown result | Inspect the destination before repeating anything that might send twice or overwrite a file. |
 
-Before changing tools during a run, [pause or end the task](./tasks.md#pause). If you pause, switch tools and choose **Continue**, the original tool still resumes that task. To hand it over, check the last verified result, end the old task and start a new one with the selected tool.
+Select the tool name below the composer and choose a different tool under **AI tools**. The new tool chooses the model and parameters unless you [set them yourself](./models.md#chat). This affects only new SelfMe tasks in this chat.
+
+Running and queued tasks keep their original configuration. If you pause and select **Continue**, the original tool resumes the task. To hand it over, check the last verified result, [end the old task](./tasks.md#pause) and start a new one with the selected tool.
 
 If a constraint is missing, [quote the source](./composer.md#quote) or attach the current file. Ask the tool which version it will apply before it acts. For reusable lessons, see [project memory](./memory.md).
 
-<GuideShot image="tool-switch" alt="This menu changes the tool for this conversation. You can follow the default or choose a specific tool." width="520" height="384" />
+<GuideShot image="tool-switch" alt="Open AI tools in the chat configuration panel to choose another connected tool." width="1054" height="632" />
