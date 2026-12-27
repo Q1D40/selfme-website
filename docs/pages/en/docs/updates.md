@@ -25,7 +25,9 @@ Official builds from 0.1.2 onward can install subsequent releases in the app.
 
 ### Install from a browser {#manual}
 
-Versions 0.1.0 and 0.1.1 download the installer in your browser. Install a version with in-app updates manually once. Development builds also use browser downloads and have a separate data directory.
+Versions 0.1.0 and 0.1.1 download the installer in your browser. Install a version with in-app updates manually once.
+
+Starting with 0.1.14, SelfMe Dev checks for stable releases only when you select **Check for updates**. Downloads open in your browser. Installing the stable app leaves SelfMe Dev in place. Each app has its own data directory.
 
 Quit SelfMe completely. On Mac, open the DMG and replace SelfMe in its original location. On Windows, run the EXE. Keep the existing data directory. You can leave the old version installed until it is replaced.
 
